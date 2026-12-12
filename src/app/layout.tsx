@@ -1,58 +1,64 @@
 import type { Metadata } from "next";
-import { 
-  Oswald,
-  Bebas_Neue, 
-  Anton,
-  Fjalla_One,
-  Playfair_Display,
-  Libre_Baskerville
-} from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import KeyboardNavigationProvider from "@/components/KeyboardNavigationProvider";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import ScrollManager from "@/components/ScrollManager";
 
+// Fonts are self-hosted (SIL OFL 1.1, licences beside each file) so the build
+// never depends on fetching Google Fonts.
+
 // Classic newspaper headline font
-const oswald = Oswald({
-  subsets: ["latin"],
+const oswald = localFont({
+  src: [
+    { path: "./fonts/oswald/oswald-latin-400-normal.woff2", weight: "400" },
+    { path: "./fonts/oswald/oswald-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/oswald/oswald-latin-600-normal.woff2", weight: "600" },
+    { path: "./fonts/oswald/oswald-latin-700-normal.woff2", weight: "700" },
+  ],
   variable: "--font-oswald",
-  weight: ["400", "500", "600", "700"]
 });
 
 // Bold newspaper title font
-const bebasNeue = Bebas_Neue({
-  subsets: ["latin"],
+const bebasNeue = localFont({
+  src: "./fonts/bebas-neue/bebas-neue-latin-400-normal.woff2",
   variable: "--font-bebas",
-  weight: "400"
+  weight: "400",
 });
 
 // Heavy impact headlines
-const anton = Anton({
-  subsets: ["latin"],
+const anton = localFont({
+  src: "./fonts/anton/anton-latin-400-normal.woff2",
   variable: "--font-anton",
-  weight: "400"
+  weight: "400",
 });
 
 // Strong condensed headlines
-const fjallaOne = Fjalla_One({
-  subsets: ["latin"],
+const fjallaOne = localFont({
+  src: "./fonts/fjalla-one/fjalla-one-latin-400-normal.woff2",
   variable: "--font-fjalla",
-  weight: "400"
+  weight: "400",
 });
 
 // Elegant newspaper display font
-const playfairDisplay = Playfair_Display({
-  subsets: ["latin"],
+const playfairDisplay = localFont({
+  src: [
+    { path: "./fonts/playfair-display/playfair-display-latin-400-normal.woff2", weight: "400" },
+    { path: "./fonts/playfair-display/playfair-display-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/playfair-display/playfair-display-latin-600-normal.woff2", weight: "600" },
+    { path: "./fonts/playfair-display/playfair-display-latin-700-normal.woff2", weight: "700" },
+  ],
   variable: "--font-playfair",
-  weight: ["400", "500", "600", "700"]
 });
 
 // Traditional newspaper body text
-const libreBaskerville = Libre_Baskerville({
-  subsets: ["latin"],
+const libreBaskerville = localFont({
+  src: [
+    { path: "./fonts/libre-baskerville/libre-baskerville-latin-400-normal.woff2", weight: "400" },
+    { path: "./fonts/libre-baskerville/libre-baskerville-latin-700-normal.woff2", weight: "700" },
+  ],
   variable: "--font-libre",
-  weight: ["400", "700"]
 });
 
 export const metadata: Metadata = {
