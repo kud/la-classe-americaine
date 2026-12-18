@@ -35,5 +35,10 @@
     "tailwindcss": "^4",
     "tw-animate-css": "1.3.7",
     "typescript": "^5"
+  },
+  "overrides": {
+    "micromatch": {
+      "picomatch": "^2.3.2"
+    }
   }
 }
