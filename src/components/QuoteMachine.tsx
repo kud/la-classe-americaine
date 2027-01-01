@@ -1,72 +1,35 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowRight, Shuffle } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Shuffle } from "lucide-react";
 import { CHARACTERS } from "@/data/film";
-import { QUOTES, attributedSpeaker, type CharacterId } from "@/data/quotes";
+import { QUOTES, attributedSpeaker } from "@/data/quotes";
 import { CopyQuoteButton } from "./CopyQuoteButton";
 
-type FilterKey = "all" | CharacterId;
-
-const FILTERS: { key: FilterKey; label: string }[] = [
-  { key: "all", label: "Toutes" },
-  { key: "george", label: "George Abitbol" },
-  { key: "welles", label: "Orson Welles" },
-  { key: "jose", label: "José" },
-  { key: "peter", label: "Peter" },
-  { key: "carton", label: "Carton" },
-  { key: "recitant", label: "Radio" },
-];
-
 export function QuoteMachine() {
-  const [filter, setFilter] = useState<FilterKey>("all");
-  const [selectedSlug, setSelectedSlug] = useState<string>(QUOTES[0].slug);
+  const [index, setIndex] = useState(0);
+  const [pulls, setPulls] = useState(1);
 
-  const visibleQuotes = useMemo(() => {
-    if (filter === "all") return QUOTES;
-    return QUOTES.filter((q) => attributedSpeaker(q) === filter);
-  }, [filter]);
-
-  const activeQuote = useMemo(() => {
-    return (
-      visibleQuotes.find((q) => q.slug === selectedSlug) ??
-      visibleQuotes[0] ??
-      QUOTES[0]
-    );
-  }, [visibleQuotes, selectedSlug]);
-
-  const pickRandom = useCallback(() => {
-    const pool = visibleQuotes.length > 1 ? visibleQuotes : QUOTES;
-    const candidates = pool.filter((q) => q.slug !== activeQuote.slug);
-    const next =
-      candidates[Math.floor(Math.random() * candidates.length)] ?? pool[0];
-    setSelectedSlug(next.slug);
-  }, [visibleQuotes, activeQuote.slug]);
-
-  useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-      const target = e.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === "INPUT" ||
-          target.tagName === "TEXTAREA" ||
-          target.isContentEditable)
-      ) {
-        return;
-      }
-      if (e.key === "r" || e.key === "R") {
-        e.preventDefault();
-        pickRandom();
-      }
-    }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [pickRandom]);
-
-  const speakerId = attributedSpeaker(activeQuote);
+  const quote = QUOTES[index];
+  const speakerId = attributedSpeaker(quote);
   const speaker = speakerId ? CHARACTERS[speakerId] : null;
+
+  const pickRandom = () => {
+    if (QUOTES.length <= 1) return;
+    let next = index;
+    while (next === index) {
+      next = Math.floor(Math.random() * QUOTES.length);
+    }
+    setIndex(next);
+    setPulls((p) => p + 1);
+  };
+
+  const step = (delta: number) => {
+    setIndex((i) => (i + delta + QUOTES.length) % QUOTES.length);
+    setPulls((p) => p + 1);
+  };
+
   const attribution = speaker
     ? speaker.actor
       ? `${speaker.name} (${speaker.actor})`
@@ -74,155 +37,94 @@ export function QuoteMachine() {
     : undefined;
 
   return (
-    <section
-      id="repliques"
-      aria-labelledby="repliques-heading"
-      className="scroll-mt-24 py-14"
-    >
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="font-code text-xs uppercase tracking-[0.2em] text-[var(--cinema-yellow)]">
-            Table de montage · {QUOTES.length} répliques attestées
-          </p>
-          <h2
-            id="repliques-heading"
-            className="mt-1 font-poster text-3xl uppercase tracking-wide text-[var(--cinema-paper)] sm:text-4xl"
-          >
-            Le juke-box du détournement
-          </h2>
-        </div>
-
-        <button
-          type="button"
-          onClick={pickRandom}
-          className="inline-flex items-center gap-2 rounded bg-[var(--cinema-yellow)] px-4 py-2.5 text-sm font-bold text-[var(--cinema-ink)] transition-colors hover:bg-[var(--cinema-yellow-hover)]"
-        >
-          <Shuffle className="h-4 w-4" aria-hidden="true" />
-          Une autre réplique{" "}
-          <kbd className="ml-1 rounded bg-black/15 px-1.5 py-0.5 font-code text-[11px]">
-            R
-          </kbd>
-        </button>
+    <div className="press-box relative overflow-hidden">
+      {/* En-tête de feuille de doublage 1993 */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[var(--ink)] bg-[var(--ink)] px-4 py-2.5 font-typewriter text-xs uppercase tracking-[0.14em] text-[var(--paper)] sm:px-6">
+        <span className="font-bold text-[var(--yellow)]">
+          Feuille de doublage · Bobine n°&nbsp;
+          {String(quote.n).padStart(2, "0")}/19
+        </span>
+        <span>
+          {pulls === 1
+            ? "1re prise · Studio VF 1993"
+            : `${pulls} répliques tirées · Ça commence à faire classe`}
+        </span>
       </div>
 
-      {/* Projection monitor */}
-      <div className="mt-6 overflow-hidden rounded-xl border border-[var(--cinema-border)] bg-[#09090d] shadow-2xl">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--cinema-border)] bg-[#14141b] px-4 py-2 font-code text-[11px] uppercase tracking-[0.16em] text-[var(--cinema-paper-muted)]">
-          <span className="inline-flex items-center gap-2">
-            <span
-              className="h-2 w-2 rounded-full bg-[var(--cinema-red)]"
-              aria-hidden="true"
-            />
-            Bobine n°&nbsp;{String(activeQuote.n).padStart(2, "0")}
-          </span>
-          <span>31 déc. 1993 · VF doublage intégral</span>
-        </div>
+      {/* Corps script avec marge rouge façon scénario tapé */}
+      <div className="relative bg-[var(--paper-card)] px-5 py-8 sm:px-10 sm:py-10">
+        <div
+          className="pointer-events-none absolute inset-y-0 left-5 hidden w-[2px] bg-[var(--red)]/25 sm:block"
+          aria-hidden="true"
+        />
 
-        <div className="crt-monitor px-6 py-10 sm:px-12 sm:py-14">
-          <blockquote className="mx-auto max-w-3xl text-center">
-            <p className="font-editorial text-2xl leading-snug text-[var(--cinema-yellow)] sm:text-4xl">
-              «&nbsp;{activeQuote.text}&nbsp;»
+        <div className="sm:pl-6">
+          <p className="font-typewriter text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--ink-soft)]">
+            Scène : {quote.scene}
+          </p>
+
+          <blockquote className="mt-4">
+            <p className="font-editorial text-2xl font-bold leading-snug text-[var(--ink)] sm:text-4xl">
+              «&nbsp;{quote.text}&nbsp;»
             </p>
-            <footer className="mt-6 space-y-1 text-sm text-[var(--cinema-paper)]">
+            <footer className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-typewriter text-xs text-[var(--ink-soft)]">
               {speaker && (
-                <p className="font-semibold">
-                  {speaker.name}
-                  {speaker.actor ? (
-                    <span className="font-normal text-[var(--cinema-paper-muted)]">
-                      {" "}
-                      — {speaker.actor}
-                    </span>
-                  ) : null}
-                  {speaker.voice ? (
-                    <span className="font-normal text-[var(--cinema-paper-muted)]">
-                      {" "}
-                      · voix de {speaker.voice}
-                    </span>
-                  ) : null}
-                </p>
+                <>
+                  <span className="border border-[var(--ink)] bg-[var(--yellow)] px-2 py-0.5 font-bold uppercase text-[var(--ink)]">
+                    {speaker.name}
+                  </span>
+                  {speaker.actor && <span>Image&nbsp;: {speaker.actor}</span>}
+                  {speaker.voice && <span>· Voix VF&nbsp;: {speaker.voice}</span>}
+                </>
               )}
-              <p className="font-code text-xs text-[var(--cinema-paper-muted)]">
-                {activeQuote.scene}
-              </p>
             </footer>
           </blockquote>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <CopyQuoteButton text={activeQuote.text} attribution={attribution} />
-            <Link
-              href={`/repliques/${activeQuote.slug}`}
-              className="inline-flex items-center gap-1.5 rounded border border-[var(--cinema-border)] px-3.5 py-2 text-sm font-medium text-[var(--cinema-paper)] transition-colors hover:border-[var(--cinema-yellow)] hover:text-[var(--cinema-yellow)]"
+          <div className="mt-7 flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={pickRandom}
+              className="press-btn bg-[var(--yellow)] px-4 py-2 text-xs text-[var(--ink)] hover:bg-[var(--yellow-hover)]"
             >
-              Fiche réplique
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
+              Autre réplique
+            </button>
+
+            <div className="inline-flex">
+              <button
+                type="button"
+                onClick={() => step(-1)}
+                aria-label="Réplique précédente"
+                className="press-btn bg-[var(--paper)] px-2.5 py-2 text-xs text-[var(--ink)] hover:bg-[var(--paper-kraft)]"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => step(1)}
+                aria-label="Réplique suivante"
+                className="press-btn -ml-[2px] bg-[var(--paper)] px-2.5 py-2 text-xs text-[var(--ink)] hover:bg-[var(--paper-kraft)]"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <CopyQuoteButton text={quote.text} attribution={attribution} />
+
+            <Link
+              href={`/repliques/${quote.slug}`}
+              className="ml-auto inline-flex items-center gap-1 font-typewriter text-xs font-bold uppercase underline underline-offset-4 hover:text-[var(--red)]"
+            >
+              Permalien
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Character filters */}
-      <div
-        role="group"
-        aria-label="Filtrer les répliques par personnage"
-        className="mt-6 flex flex-wrap gap-2"
-      >
-        {FILTERS.map((f) => {
-          const active = filter === f.key;
-          return (
-            <button
-              key={f.key}
-              type="button"
-              onClick={() => {
-                setFilter(f.key);
-                const first =
-                  f.key === "all"
-                    ? QUOTES[0]
-                    : QUOTES.find((q) => attributedSpeaker(q) === f.key);
-                if (first) setSelectedSlug(first.slug);
-              }}
-              aria-pressed={active}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                active
-                  ? "border-[var(--cinema-yellow)] bg-[var(--cinema-yellow)] text-[var(--cinema-ink)]"
-                  : "border-[var(--cinema-border)] bg-[var(--cinema-surface)] text-[var(--cinema-paper-muted)] hover:border-[var(--cinema-paper-muted)] hover:text-[var(--cinema-paper)]"
-              }`}
-            >
-              {f.label}
-            </button>
-          );
-        })}
+      <div className="border-t-2 border-[var(--ink)] bg-[var(--paper-kraft)] px-4 py-2 font-typewriter text-[11px] text-[var(--ink-soft)] sm:px-6">
+        Réplique attestée ({quote.source})
       </div>
-
-      {/* Clickable index of quotes */}
-      <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-        {visibleQuotes.map((q) => {
-          const selected = q.slug === activeQuote.slug;
-          const qSpeakerId = attributedSpeaker(q);
-          const qSpeaker = qSpeakerId ? CHARACTERS[qSpeakerId] : null;
-          return (
-            <button
-              key={q.slug}
-              type="button"
-              onClick={() => setSelectedSlug(q.slug)}
-              className={`group flex flex-col justify-between rounded-lg border p-4 text-left transition-colors ${
-                selected
-                  ? "border-[var(--cinema-yellow)] bg-[#1c1a12]"
-                  : "border-[var(--cinema-border)] bg-[var(--cinema-surface)] hover:border-[var(--cinema-paper-muted)]/60 hover:bg-[var(--cinema-surface-2)]"
-              }`}
-            >
-              <span className="font-editorial text-sm leading-relaxed text-[var(--cinema-paper)]">
-                «&nbsp;{q.text}&nbsp;»
-              </span>
-              <span className="mt-3 flex items-center justify-between gap-2 font-code text-[11px] text-[var(--cinema-paper-muted)]">
-                <span>{qSpeaker?.name ?? "Film"}</span>
-                <span className="text-[var(--cinema-yellow)]">
-                  #{String(q.n).padStart(2, "0")}
-                </span>
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    </section>
+    </div>
   );
 }

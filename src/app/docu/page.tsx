@@ -15,13 +15,13 @@ export default function DocuPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <p className="font-code text-xs uppercase tracking-[0.2em] text-[var(--cinema-yellow)]">
-        Les coulisses · Entretien Télérama
+      <p className="font-typewriter text-xs font-bold uppercase tracking-[0.16em] text-[var(--red)]">
+        Billet n° 002 · Les coulisses · Entretien Télérama
       </p>
-      <h1 className="mt-1 font-poster text-4xl uppercase tracking-wide text-[var(--cinema-paper)] sm:text-5xl">
+      <h1 className="mt-1 font-poster text-4xl uppercase text-[var(--ink)] sm:text-6xl">
         Rencontre avec les réalisateurs
       </h1>
-      <p className="mt-2 max-w-2xl text-sm text-[var(--cinema-paper-muted)]">
+      <p className="mt-2 max-w-2xl text-base text-[var(--ink-soft)]">
         Michel Hazanavicius et Dominique Mézerette reviennent sur la commande
         Warner Bros. / Canal+, le dérushage, le montage et le travail avec les
         grands comédiens de doublage.
@@ -40,13 +40,13 @@ export default function DocuPage() {
       <div className="mt-8 flex flex-wrap gap-3">
         <Link
           href="/film"
-          className="inline-flex items-center gap-2 rounded bg-[var(--cinema-yellow)] px-4 py-2.5 text-sm font-bold text-[var(--cinema-ink)] hover:bg-[var(--cinema-yellow-hover)]"
+          className="press-btn bg-[var(--yellow)] px-4 py-2.5 text-xs text-[var(--ink)] hover:bg-[var(--yellow-hover)]"
         >
           Voir le flim entier →
         </Link>
         <Link
           href="/bonus"
-          className="inline-flex items-center gap-2 rounded border border-[var(--cinema-border)] bg-[var(--cinema-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--cinema-paper)] hover:border-[var(--cinema-yellow)] hover:text-[var(--cinema-yellow)]"
+          className="press-btn bg-[var(--paper-card)] px-4 py-2.5 text-xs text-[var(--ink)] hover:bg-[var(--yellow)]"
         >
           Bonus : Derrick contre Superman
         </Link>

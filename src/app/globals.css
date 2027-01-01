@@ -1,112 +1,250 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
-  --cinema-bg: #0c0c10;
-  --cinema-surface: #14141b;
-  --cinema-surface-2: #1c1c26;
-  --cinema-paper: #f2ead7;
-  --cinema-paper-muted: #c8bfa9;
-  --cinema-ink: #121110;
-  --cinema-yellow: #f2d13e;
-  --cinema-yellow-hover: #ffdf57;
-  --cinema-red: #d93829;
-  --cinema-border: #2a2a36;
-  --font-display: "Impact", "Haettenschweiler", "Arial Narrow Bold", "Franklin Gothic Heavy", system-ui, sans-serif;
-  --font-serif: ui-serif, "Iowan Old Style", "New York", Charter, Georgia, serif;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --paper: #f3ecda;
+  --paper-card: #fbf7ec;
+  --paper-kraft: #e5d9bc;
+  --paper-rule: #c8bca0;
+  --ink: #161c22;
+  --ink-soft: #4c463c;
+  --yellow: #f2d63b;
+  --yellow-hover: #ffe552;
+  --red: #c2281c;
+  --red-dark: #941c13;
+  --teal: #1d4e56;
 }
 
-* {
-  box-sizing: border-box;
+@layer base {
+  * {
+    border-color: var(--ink);
+  }
+
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(rgba(22, 28, 34, 0.055) 0.75px, transparent 0.75px);
+    background-size: 14px 14px;
+    color: var(--ink);
+    font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--yellow);
+    color: var(--ink);
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-  background-color: var(--cinema-bg);
-  color: var(--cinema-paper);
+.font-poster {
+  font-family: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  letter-spacing: 0.015em;
+}
+
+.font-editorial {
+  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+}
+
+.font-typewriter {
+  font-family: var(--font-courier), "Courier New", ui-monospace, monospace;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 60;
+  background: var(--yellow);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+}
+.skip-link:focus {
+  left: 0.75rem;
+  top: 0.75rem;
+}
+
+/* Printed press boxes & tactile buttons */
+.press-box {
+  background: var(--paper-card);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.press-box-yellow {
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.press-box-ink {
+  background: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--yellow);
+}
+
+.press-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-typewriter), monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition:
+    transform 120ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 120ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 120ms ease;
+  cursor: pointer;
+}
+
+.press-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.press-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+/* Double-ruled newspaper divider */
+.double-rule {
+  border-top: 3px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  height: 7px;
+}
+
+/* Vintage rubber stamp */
+.rubber-stamp {
+  display: inline-block;
+  border: 3px solid var(--red);
+  color: var(--red);
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-anton), Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  box-shadow: inset 0 0 0 1px var(--red);
+  transform: rotate(-5deg);
+  user-select: none;
+}
+
+/* Masking tape strip on top of pinned photos / posters */
+.tape-strip {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 96px;
+  height: 24px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: rgba(242, 214, 59, 0.62);
+  border: 1px solid rgba(22, 28, 34, 0.28);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Vintage cinema tickets with side notches */
+.cinema-ticket {
+  position: relative;
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transition:
+    transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cinema-ticket:hover {
+  transform: translate(-2px, -3px) rotate(-0.4deg);
+  box-shadow: 6px 7px 0 var(--ink);
+}
+
+/* 35mm film sprocket strip for the projection booth */
+.film-sprockets {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0px,
+    var(--ink) 12px,
+    var(--paper) 12px,
+    var(--paper) 22px,
+    var(--ink) 22px,
+    var(--ink) 32px
+  );
+  height: 12px;
+}
+
+/* Coupon border (scissors cutout) */
+.coupon-box {
+  background: var(--paper-card);
+  border: 2.5px dashed var(--ink);
+  box-shadow: 5px 5px 0 var(--paper-kraft);
+}
+
+/* Playful animations */
+@keyframes stamp-slam {
+  0% {
+    opacity: 0;
+    transform: scale(2.1) rotate(-14deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.94) rotate(-4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+.animate-stamp {
+  animation: stamp-slam 320ms cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+}
+
+@keyframes flim-wobble {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-6deg) scale(1.08);
+  }
+  40% {
+    transform: rotate(5deg) scale(1.08);
+  }
+  60% {
+    transform: rotate(-4deg);
+  }
+  80% {
+    transform: rotate(2deg);
+  }
+}
+
+.animate-wobble {
+  animation: flim-wobble 380ms ease-in-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-}
-
-body {
-  margin: 0;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  background:
-    radial-gradient(circle at 18% 0%, rgba(242, 209, 62, 0.08), transparent 42%),
-    radial-gradient(circle at 85% 12%, rgba(217, 56, 41, 0.07), transparent 36%),
-    var(--cinema-bg);
-  color: var(--cinema-paper);
-  font-family: var(--font-sans);
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
-}
-
-a:focus-visible,
-button:focus-visible {
-  outline: 3px solid var(--cinema-yellow);
-  outline-offset: 2px;
-}
-
-.font-poster {
-  font-family: var(--font-display);
-  font-weight: 900;
-  letter-spacing: 0.01em;
-}
-
-.font-editorial {
-  font-family: var(--font-serif);
-}
-
-.font-code {
-  font-family: var(--font-mono);
-}
-
-/* Film sprocket border motif */
-.sprockets {
-  background-image: repeating-linear-gradient(
-    to right,
-    transparent 0,
-    transparent 10px,
-    rgba(242, 234, 215, 0.14) 10px,
-    rgba(242, 234, 215, 0.14) 20px,
-    transparent 20px,
-    transparent 30px
-  );
-  height: 6px;
-}
-
-/* Subtle broadcast scanlines for the quote monitor */
-.crt-monitor {
-  background-image:
-    linear-gradient(
-      to bottom,
-      rgba(255, 255, 255, 0.025) 50%,
-      rgba(0, 0, 0, 0.14) 50%
-    );
-  background-size: 100% 4px;
-}
-
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 8px;
-  z-index: 60;
-  padding: 10px 16px;
-  background: var(--cinema-yellow);
-  color: var(--cinema-ink);
-  font-weight: 700;
-  border-radius: 6px;
-}
-
-.skip-link:focus {
-  left: 12px;
+  .animate-stamp,
+  .animate-wobble {
+    animation: none !important;
+  }
+  .press-btn,
+  .cinema-ticket {
+    transition: none;
+  }
 }

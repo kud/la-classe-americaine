@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
+import { Anton } from "next/font/google";
 import { SITE_NAME, SITE_URL } from "@/data/film";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
+
+const anton = Anton({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-anton",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -11,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s — La Classe américaine",
   },
   description:
-    "Site hommage au Grand Détournement (1993) de Michel Hazanavicius et Dominique Mézerette : le flim entier, les répliques attestées, les voix françaises, le documentaire et Derrick contre Superman.",
+    "Édition spéciale dédiée au Grand Détournement (1993) de Michel Hazanavicius et Dominique Mézerette : le flim entier, les répliques attestées, le documentaire et Derrick contre Superman.",
   alternates: {
     canonical: "/",
   },
@@ -36,8 +44,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
-      <body>
+    <html lang="fr" className={anton.variable}>
+      <body className="min-h-screen flex flex-col">
         <a href="#contenu" className="skip-link">
           Aller au contenu principal
         </a>

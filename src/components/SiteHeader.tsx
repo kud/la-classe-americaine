@@ -1,134 +1,178 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { Film, Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 const NAV_ITEMS = [
-  { href: "/film", label: "Le flim", key: "1" },
-  { href: "/docu", label: "Le docu", key: "2" },
-  { href: "/bonus", label: "Bonus", key: "3" },
-  { href: "/download", label: "Télécharger", key: "4" },
-  { href: "/about", label: "À propos", key: "5" },
+  { href: "/", label: "La Une" },
+  { href: "/film", label: "Le flim (70 min)" },
+  { href: "/docu", label: "Le docu" },
+  { href: "/bonus", label: "Bonus · Derrick" },
+  { href: "/download", label: "Télécharger" },
+  { href: "/about", label: "Fiche & voix" },
+];
+
+const CYCLIMSE_REPLIES = [
+  "Non. On vient littéralement de l'écrire en haut de la page.",
+  "Toujours pas. Zéro vélo dans les 70 minutes.",
+  "Ce n'est pas une opinion, c'est le carton d'ouverture.",
+  "« Je préfère partir plutôt que d'entendre ça plutôt que d'être sourd. »",
 ];
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const router = useRouter();
-  const [open, setOpen] = useState(false);
+  const [cyclimseClicks, setCyclimseClicks] = useState(0);
+  const [showStamp, setShowStamp] = useState(false);
+  const [flimRefused, setFlimRefused] = useState(false);
 
-  useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-      const target = e.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === "INPUT" ||
-          target.tagName === "TEXTAREA" ||
-          target.isContentEditable)
-      ) {
-        return;
-      }
-      const match = NAV_ITEMS.find((item) => item.key === e.key);
-      if (match) {
-        router.push(match.href);
-      } else if (e.key === "0") {
-        router.push("/");
-      }
-    }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [router]);
+  const handleCyclimse = () => {
+    setCyclimseClicks((c) => c + 1);
+    setShowStamp(true);
+  };
+
+  const handleFlimClick = () => {
+    setFlimRefused(false);
+    requestAnimationFrame(() => setFlimRefused(true));
+  };
+
+  const reply =
+    CYCLIMSE_REPLIES[(Math.max(1, cyclimseClicks) - 1) % CYCLIMSE_REPLIES.length];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--cinema-border)] bg-[#0c0c10]/95 backdrop-blur-sm">
-      <div className="border-b border-[var(--cinema-border)] bg-[#14141b] px-4 py-1.5 text-center text-[11px] tracking-[0.14em] uppercase text-[var(--cinema-paper-muted)] font-code">
-        <span className="text-[var(--cinema-yellow)] font-bold">
-          Attention&thinsp;!
-        </span>{" "}
-        Ce flim n&apos;est pas un flim sur le cyclimse. Merci de votre
-        compréhension.
+    <header className="relative z-30 border-b-2 border-[var(--ink)] bg-[var(--paper)]">
+      {/* Carton d'ouverture Canal+ 1993 */}
+      <div className="bg-[var(--ink)] text-[var(--paper)]">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
+          <p className="font-typewriter text-[11px] uppercase tracking-[0.12em] sm:text-xs">
+            <strong className="text-[var(--yellow)]">Attention&nbsp;!</strong>{" "}
+            Ce flim n&apos;est pas un flim sur le cyclimse. Merci de votre
+            compréhension.
+          </p>
+          <button
+            type="button"
+            onClick={handleCyclimse}
+            className="cursor-pointer border border-[var(--yellow)] bg-transparent px-2.5 py-0.5 font-typewriter text-[11px] font-bold uppercase tracking-wider text-[var(--yellow)] transition-colors hover:bg-[var(--yellow)] hover:text-[var(--ink)]"
+          >
+            C&apos;est sur le cyclimse&nbsp;?
+          </button>
+        </div>
       </div>
 
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <Link
-          href="/"
-          onClick={() => setOpen(false)}
-          className="group inline-flex items-center gap-2.5 text-left"
-        >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded bg-[var(--cinema-yellow)] text-[var(--cinema-ink)] transition-transform group-hover:scale-105">
-            <Film className="h-4 w-4" aria-hidden="true" />
-          </span>
-          <span className="flex flex-col leading-none">
-            <span className="font-poster text-lg tracking-wider uppercase text-[var(--cinema-paper)] sm:text-xl">
-              La Classe américaine
-            </span>
-            <span className="font-code text-[10px] tracking-[0.18em] uppercase text-[var(--cinema-paper-muted)]">
-              Le Grand Détournement · 1993
-            </span>
-          </span>
-        </Link>
+      {/* Réponse tamponnée pince-sans-rire */}
+      {showStamp && (
+        <div className="border-b-2 border-[var(--ink)] bg-[var(--yellow)]">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+            <div className="flex flex-wrap items-center gap-3">
+              <span
+                key={cyclimseClicks}
+                className="rubber-stamp animate-stamp bg-[var(--paper-card)] text-lg"
+              >
+                NON&nbsp;!
+              </span>
+              <p className="font-typewriter text-xs font-bold text-[var(--ink)] sm:text-sm">
+                {reply}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowStamp(false)}
+              className="cursor-pointer border-2 border-[var(--ink)] bg-[var(--paper-card)] px-2.5 py-1 font-typewriter text-xs font-bold uppercase text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--paper)]"
+            >
+              Compris ✕
+            </button>
+          </div>
+        </div>
+      )}
 
-        <nav aria-label="Navigation principale" className="hidden items-center gap-1 md:flex">
-          {NAV_ITEMS.map((item) => {
-            const active = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${
-                  active
-                    ? "bg-[var(--cinema-yellow)] text-[var(--cinema-ink)] font-semibold"
-                    : "text-[var(--cinema-paper-muted)] hover:bg-[var(--cinema-surface-2)] hover:text-[var(--cinema-paper)]"
+      {/* Manchette de journal */}
+      <div className="mx-auto max-w-6xl px-4 pt-4 pb-3 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--ink)] pb-2 font-typewriter text-[11px] uppercase tracking-[0.12em] text-[var(--ink-soft)]">
+          <span>N° 1993 · Édition spéciale</span>
+          <span className="font-bold text-[var(--ink)]">
+            Jeudi 31 décembre 1993 · Canal+ 20 h 35
+          </span>
+          <span className="hidden sm:inline">Prix&nbsp;: 1 flim (VF)</span>
+        </div>
+
+        <div className="flex flex-col items-center justify-between gap-3 py-3 text-center md:flex-row md:text-left">
+          <div className="flex flex-col items-center md:items-start">
+            <Link
+              href="/"
+              className="font-poster text-4xl uppercase leading-none text-[var(--ink)] transition-colors hover:text-[var(--red)] sm:text-5xl md:text-6xl"
+            >
+              La Classe américaine
+            </Link>
+            <div className="mt-1.5 flex flex-wrap items-center justify-center gap-2 font-typewriter text-xs uppercase tracking-[0.14em] text-[var(--ink-soft)] md:justify-start">
+              <span>Le Grand Détournement</span>
+              <span aria-hidden="true">·</span>
+              <button
+                type="button"
+                onClick={handleFlimClick}
+                title="Essayer de corriger l'orthographe"
+                className={`cursor-pointer border-b border-dashed border-[var(--ink)] font-bold text-[var(--ink)] hover:text-[var(--red)] ${
+                  flimRefused ? "animate-wobble text-[var(--red)]" : ""
                 }`}
               >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
+                Un flim de Hazanavicius &amp; Mézerette
+              </button>
+              {flimRefused && (
+                <span className="bg-[var(--red)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--paper)]">
+                  Non, on dit bien FLIM.
+                </span>
+              )}
+            </div>
+          </div>
 
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded border border-[var(--cinema-border)] bg-[var(--cinema-surface)] text-[var(--cinema-paper)] md:hidden"
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-      </div>
+          <div className="hidden items-center gap-3 md:flex">
+            <div className="border-2 border-[var(--ink)] bg-[var(--paper-card)] px-3 py-1.5 text-right font-typewriter text-[11px] leading-tight">
+              <div className="font-bold uppercase text-[var(--red)]">
+                Météo Pom Pom Galli
+              </div>
+              <div className="text-[var(--ink-soft)]">
+                Mer d&apos;huile · Grande classe
+              </div>
+            </div>
+          </div>
+        </div>
 
-      {open && (
+        <div className="double-rule" />
+
+        {/* Rubriques du journal */}
         <nav
-          id="mobile-nav"
-          aria-label="Navigation mobile"
-          className="border-t border-[var(--cinema-border)] bg-[var(--cinema-surface)] px-4 py-3 md:hidden"
+          aria-label="Rubriques du journal"
+          className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5 md:justify-between"
         >
-          <ul className="grid gap-1">
+          <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5">
             {NAV_ITEMS.map((item) => {
-              const active = pathname === item.href;
+              const active =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
               return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className={`block rounded px-3 py-2.5 text-sm font-medium ${
-                      active
-                        ? "bg-[var(--cinema-yellow)] text-[var(--cinema-ink)] font-semibold"
-                        : "text-[var(--cinema-paper)] hover:bg-[var(--cinema-surface-2)]"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`border-2 px-3 py-1.5 font-typewriter text-xs font-bold uppercase tracking-wider transition-colors ${
+                    active
+                      ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--yellow)]"
+                      : "border-transparent bg-transparent text-[var(--ink)] hover:border-[var(--ink)] hover:bg-[var(--yellow)]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
               );
             })}
-          </ul>
+          </div>
+
+          <Link
+            href="/#test-classe"
+            className="hidden border-2 border-[var(--ink)] bg-[var(--yellow)] px-3 py-1.5 font-typewriter text-xs font-bold uppercase tracking-wider text-[var(--ink)] shadow-[2px_2px_0_var(--ink)] transition-transform hover:-translate-y-0.5 lg:inline-flex"
+          >
+            ★ Contrôle de classe
+          </Link>
         </nav>
-      )}
+      </div>
     </header>
   );
 }

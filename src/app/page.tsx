@@ -1,244 +1,330 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Clapperboard, Download, Film, Info, Play, Sparkles } from "lucide-react";
-import { SOURCE_FILMS } from "@/data/film";
+import { Play, Sparkles, Ticket } from "lucide-react";
 import { QuoteMachine } from "@/components/QuoteMachine";
 import { WitnessBoard } from "@/components/WitnessBoard";
+import { DoorbellGag } from "@/components/DoorbellGag";
+import { ClassDetector } from "@/components/ClassDetector";
 
-const PROGRAM_CARDS = [
+const TICKETS = [
   {
+    num: "N° 001",
     href: "/film",
-    tag: "20 h 35 · 70 min",
+    kicker: "Séance intégrale · 70 min",
     title: "Voir le flim",
-    desc: "La version intégrale de 1993, lisible directement via Internet Archive.",
-    icon: Play,
+    desc: "La version complète de 1993 sur Internet Archive. Zéro cyclimse garanti.",
+    stub: "70 MIN · VF",
+    tone: "bg-[var(--yellow)]",
   },
   {
+    num: "N° 002",
     href: "/docu",
-    tag: "Entretien · Télérama",
+    kicker: "Entretien · Télérama",
     title: "Le documentaire",
-    desc: "Michel Hazanavicius et Dominique Mézerette racontent comment ils ont monté le film.",
-    icon: Clapperboard,
+    desc: "Hazanavicius et Mézerette racontent comment ils ont monté 50 films Warner.",
+    stub: "COULISSES",
+    tone: "bg-[var(--paper-card)]",
   },
   {
+    num: "N° 003",
     href: "/bonus",
-    tag: "Sept. 1992 · 16 min",
-    title: "Derrick contre Superman",
+    kicker: "Bonus · Sept. 1992",
+    title: "Derrick vs Superman",
     desc: "Le premier détournement du duo pour Canal+, avant La Classe américaine.",
-    icon: Sparkles,
+    stub: "16 MIN",
+    tone: "bg-[var(--paper-card)]",
   },
   {
+    num: "N° 004",
     href: "/download",
-    tag: "Archive.org",
-    title: "Télécharger la copie",
-    desc: "Accès direct à l'archive en ligne du film pour le garder sous la main.",
-    icon: Download,
+    kicker: "Archive.org",
+    title: "Garder la copie",
+    desc: "Jamais sorti en DVD officiel — la copie d'archive reste à portée de clic.",
+    stub: "ARCHIVE",
+    tone: "bg-[var(--paper-kraft)]",
   },
 ];
 
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6">
-      {/* Hero — compact so both desktop (1440x900) and phone (390x844) show the primary CTA immediately */}
-      <section className="grid items-center gap-8 py-8 md:grid-cols-[1.25fr_0.9fr] md:py-12">
-        <div>
-          <p className="inline-flex items-center gap-2 rounded-full border border-[var(--cinema-border)] bg-[var(--cinema-surface)] px-3 py-1 font-code text-[11px] uppercase tracking-[0.16em] text-[var(--cinema-yellow)]">
-            <span
-              className="h-2 w-2 rounded-full bg-[var(--cinema-red)]"
-              aria-hidden="true"
-            />
-            Canal+ · 31 décembre 1993 · 20 h 35
-          </p>
+    <div className="mx-auto max-w-6xl space-y-14 px-4 py-8 sm:px-6 sm:py-10">
+      {/* LA UNE DU JOURNAL ------------------------------------------------- */}
+      <section aria-labelledby="une-titre" className="grid gap-8 lg:grid-cols-[1.35fr_0.65fr]">
+        {/* Colonne principale : grande manchette + photo de Une */}
+        <div className="flex flex-col justify-between gap-6">
+          <div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="bg-[var(--red)] px-2.5 py-0.5 font-typewriter text-xs font-bold uppercase tracking-[0.14em] text-[var(--paper)]">
+                Dernière heure
+              </span>
+              <span className="font-typewriter text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink-soft)]">
+                Au large de Pom Pom Galli · Affaire Abitbol
+              </span>
+            </div>
 
-          <h1 className="mt-4 font-poster text-5xl leading-[0.95] uppercase text-[var(--cinema-paper)] sm:text-6xl lg:text-7xl">
-            La Classe
-            <span className="block text-[var(--cinema-yellow)]">
-              américaine
-            </span>
-          </h1>
+            <h1
+              id="une-titre"
+              className="mt-3 font-poster text-5xl uppercase leading-[1.06] text-[var(--ink)] sm:text-7xl"
+            >
+              «&nbsp;Ah, monde de merde&nbsp;!&nbsp;»
+            </h1>
 
-          <p className="mt-4 max-w-xl font-editorial text-lg text-[var(--cinema-paper)]/95 sm:text-xl">
-            Au large de Pom Pom Galli, l&apos;homme le plus classe du monde
-            meurt en prononçant ces derniers mots&nbsp;:{" "}
-            <span className="text-[var(--cinema-yellow)]">
-              «&nbsp;Ah, monde de merde&thinsp;!&nbsp;»
-            </span>{" "}
-            Trois journalistes mènent l&apos;enquête.
-          </p>
+            <p className="mt-4 max-w-2xl font-editorial text-xl leading-snug text-[var(--ink)] sm:text-2xl">
+              <strong>L&apos;homme le plus classe du monde est mort.</strong>{" "}
+              Avant de disparaître au large de Pom Pom Galli, George Abitbol
+              laisse quatre mots énigmatiques. Dave, Peter et Steven mènent
+              l&apos;enquête pendant 70&nbsp;minutes sur Canal+.
+            </p>
+          </div>
 
-          <p className="mt-3 max-w-xl text-sm text-[var(--cinema-paper-muted)]">
-            Un flim de Michel Hazanavicius et Dominique Mézerette, monté à
-            partir d&apos;une cinquantaine de films Warner Bros. et redoublé en
-            français.
-          </p>
+          {/* Photo de Une façon presse + carte Pom Pom Galli */}
+          <figure className="press-box relative overflow-hidden p-2.5">
+            <div className="relative aspect-[16/10] w-full overflow-hidden border-2 border-[var(--ink)] bg-[var(--ink)]">
+              <Image
+                src="/george_big.jpg"
+                alt="George Abitbol (John Wayne) — l'homme le plus classe du monde"
+                fill
+                priority
+                unoptimized
+                sizes="(max-width: 1024px) 100vw, 65vw"
+                className="object-cover object-[50%_18%]"
+              />
+              {/* Tampon rouge incliné sur la photo de presse */}
+              <div className="pointer-events-none absolute right-3 bottom-3 sm:right-5 sm:bottom-5">
+                <span className="rubber-stamp bg-[var(--paper-card)]/95 text-sm sm:text-lg">
+                  Homme le plus classe
+                </span>
+              </div>
+              <div className="absolute top-3 left-3 border-2 border-[var(--ink)] bg-[var(--yellow)] px-2.5 py-1 font-typewriter text-[11px] font-bold uppercase text-[var(--ink)]">
+                Fig. 1 · George Abitbol
+              </div>
+            </div>
+            <figcaption className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-1 font-typewriter text-xs text-[var(--ink-soft)]">
+              <span>
+                George Abitbol (John Wayne · voix de Raymond Loyer), l&apos;homme
+                le plus classe du monde depuis plus de 15 ans.
+              </span>
+              <span className="font-bold uppercase text-[var(--ink)]">
+                Archives Warner détournées
+              </span>
+            </figcaption>
+          </figure>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          {/* Actions de Une */}
+          <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/film"
-              className="inline-flex items-center gap-2 rounded bg-[var(--cinema-yellow)] px-5 py-3 text-sm font-bold uppercase tracking-wider text-[var(--cinema-ink)] shadow-lg transition-colors hover:bg-[var(--cinema-yellow-hover)]"
+              className="press-btn bg-[var(--yellow)] px-6 py-3.5 text-sm text-[var(--ink)] hover:bg-[var(--yellow-hover)]"
             >
               <Play className="h-4 w-4 fill-current" aria-hidden="true" />
-              Voir le flim (70 min)
+              Voir le flim en entier (70 min)
             </Link>
             <a
-              href="#repliques"
-              className="inline-flex items-center gap-2 rounded border border-[var(--cinema-border)] bg-[var(--cinema-surface)] px-4 py-3 text-sm font-semibold text-[var(--cinema-paper)] transition-colors hover:border-[var(--cinema-yellow)] hover:text-[var(--cinema-yellow)]"
+              href="#test-classe"
+              className="press-btn bg-[var(--paper-card)] px-5 py-3.5 text-sm text-[var(--ink)] hover:bg-[var(--yellow)]"
             >
-              <Film className="h-4 w-4" aria-hidden="true" />
-              Les répliques
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              Tester ma classe
             </a>
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-1.5 px-2 py-2 text-sm text-[var(--cinema-paper-muted)] hover:text-[var(--cinema-paper)]"
+            <a
+              href="#repliques"
+              className="font-typewriter text-xs font-bold uppercase underline underline-offset-4 hover:text-[var(--red)]"
             >
-              <Info className="h-4 w-4" aria-hidden="true" />
-              Fiche technique
-            </Link>
+              Lire les 18 répliques ↓
+            </a>
           </div>
         </div>
 
-        {/* George Abitbol framed portrait */}
-        <figure className="overflow-hidden rounded-xl border border-[var(--cinema-border)] bg-[#09090d] shadow-2xl">
-          <div className="sprockets" aria-hidden="true" />
-          <div className="relative aspect-[4/3] w-full overflow-hidden bg-black sm:aspect-[5/4]">
-            <Image
-              src="/george_big.jpg"
-              alt="George Abitbol (John Wayne)"
-              width={640}
-              height={720}
-              priority
-              className="h-full w-full object-cover object-top"
-            />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent px-4 pb-4 pt-10 text-center">
-              <p className="font-editorial text-lg text-[var(--cinema-yellow)] sm:text-xl">
-                «&nbsp;Ah, monde de merde&thinsp;!&nbsp;»
+        {/* Colonne droite : Affiche sérigraphiée scotchée + Gag sonnette */}
+        <aside className="flex flex-col gap-6">
+          <div className="relative mx-auto w-full max-w-[340px] lg:max-w-none">
+            <div className="tape-strip" aria-hidden="true" />
+            <Link
+              href="/film"
+              className="press-box block rotate-[0.8deg] p-2 transition-transform hover:rotate-0"
+              title="Cliquer pour lancer la séance du flim"
+            >
+              <Image
+                src="/poster.jpg"
+                alt="Affiche sérigraphiée La Classe américaine — Monde de merde"
+                width={720}
+                height={1020}
+                priority
+                unoptimized
+                className="h-auto w-full border border-[var(--ink)]"
+              />
+              <span className="mt-2 block text-center font-typewriter text-[11px] font-bold uppercase tracking-wider text-[var(--ink-soft)]">
+                Affiche culte · Cliquer pour voir le flim →
+              </span>
+            </Link>
+          </div>
+
+          <DoorbellGag />
+        </aside>
+      </section>
+
+      {/* CARTE DE POM POM GALLI (bandeau cinémascope) ---------------------- */}
+      <div className="press-box-ink relative overflow-hidden">
+        <div className="relative h-24 w-full sm:h-32">
+          <Image
+            src="/header.jpg"
+            alt="Carte ancienne de l'atoll de Pom Pom Galli et George Abitbol"
+            fill
+            unoptimized
+            sizes="100vw"
+            className="object-cover object-left opacity-90"
+          />
+          <div className="absolute inset-0 flex items-center justify-end bg-gradient-to-r from-transparent via-[var(--ink)]/35 to-[var(--ink)]/90 px-5 sm:px-8">
+            <div className="max-w-md text-right">
+              <p className="font-typewriter text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--yellow)]">
+                Expédition cartographique · 1993
               </p>
-              <p className="mt-1 font-code text-[11px] uppercase tracking-[0.14em] text-[var(--cinema-paper-muted)]">
-                George Abitbol · John Wayne · Voix de Raymond Loyer
+              <p className="mt-1 font-editorial text-sm italic text-[var(--paper)] sm:text-base">
+                50 films Warner Bros. découpés au scalpel et redoublés par les
+                vraies voix françaises d&apos;Hollywood.
               </p>
             </div>
           </div>
-          <div className="sprockets" aria-hidden="true" />
-        </figure>
-      </section>
+        </div>
+      </div>
 
-      {/* Programme de la soirée */}
-      <section
-        aria-labelledby="programme-heading"
-        className="border-t border-[var(--cinema-border)] py-10"
-      >
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2
-            id="programme-heading"
-            className="font-code text-xs uppercase tracking-[0.2em] text-[var(--cinema-yellow)]"
-          >
-            Au programme de la soirée
-          </h2>
-          <span className="font-code text-xs text-[var(--cinema-paper-muted)]">
-            4 projections et archives disponibles
+      {/* BILLETTERIE / PROGRAMME DE LA SOIRÉE ------------------------------ */}
+      <section aria-labelledby="programme-titre">
+        <div className="flex flex-wrap items-end justify-between gap-2 border-b-2 border-[var(--ink)] pb-2.5">
+          <div>
+            <p className="font-typewriter text-xs font-bold uppercase tracking-[0.16em] text-[var(--red)]">
+              Guichet du soir · Entrée libre
+            </p>
+            <h2
+              id="programme-titre"
+              className="mt-1 font-poster text-3xl uppercase leading-none text-[var(--ink)] sm:text-4xl"
+            >
+              Vos billets de projection
+            </h2>
+          </div>
+          <span className="inline-flex items-center gap-1.5 font-typewriter text-xs font-bold uppercase text-[var(--ink-soft)]">
+            <Ticket className="h-4 w-4" aria-hidden="true" />4 séances disponibles
           </span>
         </div>
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {PROGRAM_CARDS.map((card) => {
-            const Icon = card.icon;
-            return (
-              <Link
-                key={card.href}
-                href={card.href}
-                className="group flex flex-col justify-between rounded-lg border border-[var(--cinema-border)] bg-[var(--cinema-surface)] p-4 transition-colors hover:border-[var(--cinema-yellow)] hover:bg-[var(--cinema-surface-2)]"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-code text-[11px] uppercase tracking-[0.12em] text-[var(--cinema-yellow)]">
-                      {card.tag}
-                    </span>
-                    <Icon
-                      className="h-4 w-4 text-[var(--cinema-paper-muted)] transition-colors group-hover:text-[var(--cinema-yellow)]"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <h3 className="mt-2 font-poster text-xl uppercase tracking-wide text-[var(--cinema-paper)]">
-                    {card.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--cinema-paper-muted)]">
-                    {card.desc}
-                  </p>
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {TICKETS.map((t) => (
+            <Link
+              key={t.href}
+              href={t.href}
+              className={`cinema-ticket group flex flex-col justify-between ${t.tone} text-[var(--ink)]`}
+            >
+              <div className="p-4">
+                <div className="flex items-center justify-between gap-2 font-typewriter text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--ink-soft)]">
+                  <span>{t.num}</span>
+                  <span>{t.kicker}</span>
                 </div>
-                <span className="mt-4 font-code text-xs text-[var(--cinema-yellow)]">
+                <h3 className="mt-2 font-poster text-2xl uppercase leading-tight text-[var(--ink)] group-hover:text-[var(--red)]">
+                  {t.title}
+                </h3>
+                <p className="mt-2 text-sm leading-snug text-[var(--ink-soft)]">
+                  {t.desc}
+                </p>
+              </div>
+              <div className="flex items-center justify-between border-t-2 border-dashed border-[var(--ink)] px-4 py-2.5 font-typewriter text-xs font-bold uppercase">
+                <span>{t.stub}</span>
+                <span className="transition-transform group-hover:translate-x-1">
                   Ouvrir →
                 </span>
-              </Link>
-            );
-          })}
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
-      {/* Interactive Quote Machine */}
-      <QuoteMachine />
-
-      {/* The 9 Witnesses */}
-      <WitnessBoard />
-
-      {/* Collector Poster + Source Films */}
-      <section
-        aria-labelledby="genese-heading"
-        className="grid items-center gap-8 border-t border-[var(--cinema-border)] py-14 md:grid-cols-[0.8fr_1.2fr]"
-      >
-        <div className="mx-auto w-full max-w-sm overflow-hidden rounded-xl border border-[var(--cinema-border)] bg-[var(--cinema-paper)] p-2 shadow-2xl">
-          <Image
-            src="/poster.jpg"
-            alt="Affiche de La Classe américaine"
-            width={1000}
-            height={1488}
-            className="h-auto w-full rounded-lg"
-          />
+      {/* FEUILLE DE DOUBLAGE (MACHINE À RÉPLIQUES) ------------------------- */}
+      <section id="repliques" aria-labelledby="repliques-titre">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-2 border-b-2 border-[var(--ink)] pb-2.5">
+          <div>
+            <p className="font-typewriter text-xs font-bold uppercase tracking-[0.16em] text-[var(--red)]">
+              Archives sonores · 18 répliques attestées
+            </p>
+            <h2
+              id="repliques-titre"
+              className="mt-1 font-poster text-3xl uppercase leading-none text-[var(--ink)] sm:text-4xl"
+            >
+              La boîte à répliques
+            </h2>
+          </div>
+          <span className="font-typewriter text-xs text-[var(--ink-soft)]">
+            Zéro citation inventée, zéro OSS 117.
+          </span>
         </div>
 
-        <div>
-          <p className="font-code text-xs uppercase tracking-[0.2em] text-[var(--cinema-yellow)]">
-            Warner Bros. × Canal+ · 1993
-          </p>
-          <h2
-            id="genese-heading"
-            className="mt-1 font-poster text-3xl uppercase tracking-wide text-[var(--cinema-paper)] sm:text-4xl"
-          >
-            Un détournement monté comme un vrai classique
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-[var(--cinema-paper-muted)]">
-            En 1993, pour les cent ans du cinéma et les soixante-dix ans de la
-            Warner Bros., le studio ouvre exceptionnellement son catalogue à
-            Canal+. Michel Hazanavicius et Dominique Mézerette en tirent un
-            long métrage de 70 minutes calqué sur la structure de{" "}
-            <em className="text-[var(--cinema-paper)]">Citizen Kane</em>,
-            remonté à partir d&apos;extraits des années 1952 à 1980 et confié
-            aux grandes voix françaises de l&apos;époque.
-          </p>
+        <QuoteMachine />
+      </section>
 
-          <h3 className="mt-6 font-code text-xs uppercase tracking-[0.16em] text-[var(--cinema-yellow)]">
-            Quelques films détournés (attestés)
-          </h3>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {SOURCE_FILMS.map((film) => (
-              <li
-                key={film.title}
-                className="rounded border border-[var(--cinema-border)] bg-[var(--cinema-surface)] px-2.5 py-1 font-code text-xs text-[var(--cinema-paper)]"
-              >
-                {film.title}{" "}
-                <span className="text-[var(--cinema-paper-muted)]">
-                  ({film.year})
-                </span>
-              </li>
-            ))}
-          </ul>
+      {/* COUPON-RÉPONSE LOUFOQUE : CONTRÔLE DE CLASSE ---------------------- */}
+      <ClassDetector />
 
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-2 rounded bg-[var(--cinema-surface-2)] border border-[var(--cinema-border)] px-4 py-2.5 text-sm font-semibold text-[var(--cinema-paper)] transition-colors hover:border-[var(--cinema-yellow)] hover:text-[var(--cinema-yellow)]"
+      {/* MUR D'ENQUÊTE DES TÉMOINS ----------------------------------------- */}
+      <section aria-labelledby="enquete-titre">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-2 border-b-2 border-[var(--ink)] pb-2.5">
+          <div>
+            <p className="font-typewriter text-xs font-bold uppercase tracking-[0.16em] text-[var(--red)]">
+              Enquête spéciale · Salle de rédaction
+            </p>
+            <h2
+              id="enquete-titre"
+              className="font-poster text-3xl uppercase text-[var(--ink)] sm:text-4xl"
             >
-              Lire toute la fiche technique →
-            </Link>
+              Le mur des témoins
+            </h2>
+          </div>
+          <span className="font-typewriter text-xs uppercase text-[var(--ink-soft)]">
+            Toutes les pièces sont cliquables
+          </span>
+        </div>
+
+        <WitnessBoard />
+      </section>
+
+      {/* PETITES ANNONCES & FAITS DIVERS ----------------------------------- */}
+      <section
+        aria-labelledby="annonces-titre"
+        className="border-t-4 border-[var(--ink)] pt-6"
+      >
+        <h2
+          id="annonces-titre"
+          className="font-poster text-2xl uppercase text-[var(--ink)]"
+        >
+          Petites annonces &amp; errata de la rédaction
+        </h2>
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
+          <div className="border-2 border-[var(--ink)] bg-[var(--paper-card)] p-4">
+            <p className="font-typewriter text-xs font-bold uppercase text-[var(--red)]">
+              Avis de recherche
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink)]">
+              Toute personne sachant exactement ce que George Abitbol entendait
+              par <em>«&nbsp;Ah, monde de merde&nbsp;!&nbsp;»</em> est priée de
+              contacter Dave, Peter ou Steven avant le bouclage.
+            </p>
+          </div>
+          <div className="border-2 border-[var(--ink)] bg-[var(--paper-card)] p-4">
+            <p className="font-typewriter text-xs font-bold uppercase text-[var(--red)]">
+              Erratum permanent
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink)]">
+              La rédaction confirme que <strong>flim</strong> et{" "}
+              <strong>cyclimse</strong> sont orthographiés conformément au
+              carton officiel du 31 décembre 1993. Nos excuses au correcteur.
+            </p>
+          </div>
+          <div className="border-2 border-[var(--ink)] bg-[var(--paper-card)] p-4">
+            <p className="font-typewriter text-xs font-bold uppercase text-[var(--red)]">
+              Droit de réponse
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink)]">
+              Orson Welles nous prie de rappeler qu&apos;il n&apos;aime pas les
+              voleurs et les fils de pute. <em>Pas mal, non&nbsp;? C&apos;est
+              français.</em>
+            </p>
           </div>
         </div>
       </section>

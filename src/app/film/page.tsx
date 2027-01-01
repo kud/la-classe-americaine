@@ -16,13 +16,13 @@ export default function FilmPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <p className="font-code text-xs uppercase tracking-[0.2em] text-[var(--cinema-yellow)]">
-        Séance intégrale · 70 minutes · VF
+      <p className="font-typewriter text-xs font-bold uppercase tracking-[0.16em] text-[var(--red)]">
+        Billet n° 001 · Séance intégrale · 70 minutes · VF
       </p>
-      <h1 className="mt-1 font-poster text-4xl uppercase tracking-wide text-[var(--cinema-paper)] sm:text-5xl">
+      <h1 className="mt-1 font-poster text-4xl uppercase text-[var(--ink)] sm:text-6xl">
         Voir le flim
       </h1>
-      <p className="mt-2 max-w-2xl text-sm text-[var(--cinema-paper-muted)]">
+      <p className="mt-2 max-w-2xl text-base text-[var(--ink-soft)]">
         Diffusé pour la première fois sur Canal+ le 31 décembre 1993 à 20 h 35.
         Installez-vous confortablement&nbsp;: aucun cyclimse n&apos;est au
         programme.
@@ -41,20 +41,20 @@ export default function FilmPage() {
       <div className="mt-8 flex flex-wrap gap-3">
         <Link
           href="/download"
-          className="inline-flex items-center gap-2 rounded bg-[var(--cinema-yellow)] px-4 py-2.5 text-sm font-bold text-[var(--cinema-ink)] hover:bg-[var(--cinema-yellow-hover)]"
+          className="press-btn bg-[var(--yellow)] px-4 py-2.5 text-xs text-[var(--ink)] hover:bg-[var(--yellow-hover)]"
         >
           <Download className="h-4 w-4" aria-hidden="true" />
           Télécharger la copie (Archive.org)
         </Link>
         <Link
           href="/docu"
-          className="inline-flex items-center gap-2 rounded border border-[var(--cinema-border)] bg-[var(--cinema-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--cinema-paper)] hover:border-[var(--cinema-yellow)] hover:text-[var(--cinema-yellow)]"
+          className="press-btn bg-[var(--paper-card)] px-4 py-2.5 text-xs text-[var(--ink)] hover:bg-[var(--yellow)]"
         >
           Voir le documentaire →
         </Link>
         <Link
           href="/about"
-          className="inline-flex items-center gap-2 rounded border border-[var(--cinema-border)] bg-[var(--cinema-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--cinema-paper)] hover:border-[var(--cinema-yellow)] hover:text-[var(--cinema-yellow)]"
+          className="press-btn bg-[var(--paper-card)] px-4 py-2.5 text-xs text-[var(--ink)] hover:bg-[var(--yellow)]"
         >
           <Info className="h-4 w-4" aria-hidden="true" />
           Fiche technique &amp; voix

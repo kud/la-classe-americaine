@@ -13,37 +13,36 @@ export const metadata: Metadata = {
 export default function DownloadPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-      <p className="font-code text-xs uppercase tracking-[0.2em] text-[var(--cinema-yellow)]">
-        Archive · Seconde vie sur Internet
+      <p className="font-typewriter text-xs font-bold uppercase tracking-[0.16em] text-[var(--red)]">
+        Billet n° 004 · Archive · Seconde vie sur Internet
       </p>
-      <h1 className="mt-1 font-poster text-4xl uppercase tracking-wide text-[var(--cinema-paper)] sm:text-5xl">
+      <h1 className="mt-1 font-poster text-4xl uppercase text-[var(--ink)] sm:text-6xl">
         Télécharger le flim
       </h1>
-      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--cinema-paper-muted)]">
+      <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--ink-soft)]">
         Pour des raisons de droits liés au catalogue Warner Bros.,{" "}
         <em>La Classe américaine</em> n&apos;a jamais fait l&apos;objet
         d&apos;une édition DVD ou Blu-ray officielle. Une copie du téléfilm de
         1993 est conservée sur Internet Archive.
       </p>
 
-      <div className="mt-8 rounded-xl border border-[var(--cinema-border)] bg-[var(--cinema-surface)] p-6 sm:p-8">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="press-box mt-8 p-6 sm:p-8">
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-[var(--ink)] pb-4">
           <div>
-            <p className="font-code text-xs uppercase tracking-[0.16em] text-[var(--cinema-yellow)]">
-              Internet Archive
+            <p className="font-typewriter text-xs font-bold uppercase tracking-[0.16em] text-[var(--red)]">
+              Internet Archive · Copie de conservation
             </p>
-            <h2 className="mt-1 font-poster text-2xl uppercase tracking-wide text-[var(--cinema-paper)]">
+            <h2 className="mt-1 font-poster text-2xl uppercase text-[var(--ink)] sm:text-3xl">
               La Classe américaine (1993) — Version intégrale
             </h2>
-            <p className="mt-2 text-sm text-[var(--cinema-paper-muted)]">
+            <p className="mt-1.5 text-sm text-[var(--ink-soft)]">
               70 minutes · Version française originale · Diffusion Canal+ du 31
               décembre 1993.
             </p>
           </div>
-          <Download
-            className="h-7 w-7 text-[var(--cinema-yellow)]"
-            aria-hidden="true"
-          />
+          <span className="border-2 border-[var(--ink)] bg-[var(--yellow)] p-2.5">
+            <Download className="h-6 w-6 text-[var(--ink)]" aria-hidden="true" />
+          </span>
         </div>
 
         <div className="mt-6 flex flex-wrap gap-3">
@@ -51,7 +50,7 @@ export default function DownloadPage() {
             href={ARCHIVE_DETAILS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded bg-[var(--cinema-yellow)] px-5 py-3 text-sm font-bold text-[var(--cinema-ink)] transition-colors hover:bg-[var(--cinema-yellow-hover)]"
+            className="press-btn bg-[var(--yellow)] px-5 py-3 text-xs text-[var(--ink)] hover:bg-[var(--yellow-hover)]"
           >
             Accéder à la copie sur Archive.org
             <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -59,7 +58,7 @@ export default function DownloadPage() {
 
           <Link
             href="/film"
-            className="inline-flex items-center gap-2 rounded border border-[var(--cinema-border)] bg-[var(--cinema-surface-2)] px-4 py-3 text-sm font-semibold text-[var(--cinema-paper)] transition-colors hover:border-[var(--cinema-yellow)] hover:text-[var(--cinema-yellow)]"
+            className="press-btn bg-[var(--paper)] px-4 py-3 text-xs text-[var(--ink)] hover:bg-[var(--yellow)]"
           >
             <Play className="h-4 w-4" aria-hidden="true" />
             Ou regarder directement ici

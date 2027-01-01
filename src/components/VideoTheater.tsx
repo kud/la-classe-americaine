@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Film } from "lucide-react";
 
 interface VideoTheaterProps {
   title: string;
@@ -16,19 +16,22 @@ export function VideoTheater({
   note,
 }: VideoTheaterProps) {
   return (
-    <div className="overflow-hidden rounded-xl border border-[var(--cinema-border)] bg-[#08080b] shadow-2xl">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--cinema-border)] bg-[#14141b] px-4 py-2.5 font-code text-xs text-[var(--cinema-paper-muted)]">
-        <span className="uppercase tracking-[0.15em]">
-          Projection · {provider}
+    <div className="press-box-ink overflow-hidden">
+      <div className="film-sprockets" aria-hidden="true" />
+
+      <div className="flex flex-wrap items-center justify-between gap-2 border-y-2 border-[var(--yellow)]/40 bg-[var(--ink)] px-4 py-2.5 font-typewriter text-xs uppercase tracking-[0.14em] text-[var(--paper)]">
+        <span className="inline-flex items-center gap-2 font-bold text-[var(--yellow)]">
+          <Film className="h-4 w-4" aria-hidden="true" />
+          Cabine de projection · {provider}
         </span>
         <a
           href={fallbackUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-[var(--cinema-yellow)] hover:underline"
+          className="inline-flex items-center gap-1.5 border border-[var(--yellow)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--yellow)] transition-colors hover:bg-[var(--yellow)] hover:text-[var(--ink)]"
         >
-          Ouvrir sur {provider}
-          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          Ouvrir la source
+          <ExternalLink className="h-3 w-3" aria-hidden="true" />
         </a>
       </div>
 
@@ -40,14 +43,17 @@ export function VideoTheater({
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
           allowFullScreen
           loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
         />
       </div>
 
       {note && (
-        <div className="border-t border-[var(--cinema-border)] bg-[#111117] px-4 py-3 text-xs text-[var(--cinema-paper-muted)]">
+        <div className="border-t border-[var(--paper)]/20 bg-[var(--ink)] px-4 py-2.5 font-typewriter text-xs text-[var(--paper)]/80">
           {note}
         </div>
       )}
+
+      <div className="film-sprockets" aria-hidden="true" />
     </div>
   );
 }

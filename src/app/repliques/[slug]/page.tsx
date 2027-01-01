@@ -48,42 +48,38 @@ export default async function QuoteDetailPage({ params }: QuotePageProps) {
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
       <Link
         href="/#repliques"
-        className="inline-flex items-center gap-2 text-sm text-[var(--cinema-paper-muted)] hover:text-[var(--cinema-yellow)]"
+        className="inline-flex items-center gap-2 font-typewriter text-xs font-bold uppercase underline underline-offset-4 hover:text-[var(--red)]"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        Retour aux répliques
+        Retour à la gazette
       </Link>
 
-      <article className="mt-6 overflow-hidden rounded-xl border border-[var(--cinema-border)] bg-[#09090d] shadow-2xl">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--cinema-border)] bg-[#14141b] px-5 py-2.5 font-code text-xs uppercase tracking-[0.16em] text-[var(--cinema-paper-muted)]">
-          <span>Bobine n°&nbsp;{String(quote.n).padStart(2, "0")}</span>
-          <span>La Classe américaine · 1993</span>
+      <article className="press-box mt-6 overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[var(--ink)] bg-[var(--ink)] px-5 py-2.5 font-typewriter text-xs uppercase tracking-[0.16em] text-[var(--yellow)]">
+          <span className="font-bold">
+            Pièce d&apos;archive n°&nbsp;{String(quote.n).padStart(2, "0")}
+          </span>
+          <span className="text-[var(--paper)]">
+            La Classe américaine · 1993
+          </span>
         </div>
 
-        <div className="crt-monitor px-6 py-12 sm:px-12 sm:py-16">
+        <div className="bg-[var(--paper-card)] px-6 py-12 sm:px-12 sm:py-16">
           <blockquote className="text-center">
-            <h1 className="font-editorial text-3xl leading-snug text-[var(--cinema-yellow)] sm:text-5xl">
+            <h1 className="font-editorial text-3xl font-bold leading-snug text-[var(--ink)] sm:text-5xl">
               «&nbsp;{quote.text}&nbsp;»
             </h1>
-            <footer className="mt-6 space-y-1.5 text-sm text-[var(--cinema-paper)]">
+            <footer className="mt-6 space-y-2 text-sm text-[var(--ink)]">
               {speaker && (
-                <p className="font-semibold">
-                  {speaker.name}
-                  {speaker.actor ? (
-                    <span className="font-normal text-[var(--cinema-paper-muted)]">
-                      {" "}
-                      — {speaker.actor}
-                    </span>
-                  ) : null}
-                  {speaker.voice ? (
-                    <span className="font-normal text-[var(--cinema-paper-muted)]">
-                      {" "}
-                      · voix de {speaker.voice}
-                    </span>
-                  ) : null}
+                <p className="font-typewriter text-xs uppercase">
+                  <span className="border border-[var(--ink)] bg-[var(--yellow)] px-2 py-0.5 font-bold">
+                    {speaker.name}
+                  </span>
+                  {speaker.actor ? ` · Image : ${speaker.actor}` : ""}
+                  {speaker.voice ? ` · Voix VF : ${speaker.voice}` : ""}
                 </p>
               )}
-              <p className="font-code text-xs text-[var(--cinema-paper-muted)]">
+              <p className="font-typewriter text-xs text-[var(--ink-soft)]">
                 {quote.scene}
               </p>
             </footer>
@@ -94,8 +90,8 @@ export default async function QuoteDetailPage({ params }: QuotePageProps) {
           </div>
         </div>
 
-        <div className="border-t border-[var(--cinema-border)] bg-[#111117] px-5 py-3 font-code text-[11px] text-[var(--cinema-paper-muted)]">
-          Source&nbsp;: {quote.source}
+        <div className="border-t-2 border-[var(--ink)] bg-[var(--paper-kraft)] px-5 py-3 font-typewriter text-[11px] text-[var(--ink-soft)]">
+          Source attestée&nbsp;: {quote.source}
         </div>
       </article>
 
@@ -105,16 +101,16 @@ export default async function QuoteDetailPage({ params }: QuotePageProps) {
       >
         <Link
           href={`/repliques/${prev.slug}`}
-          className="inline-flex items-center gap-2 rounded border border-[var(--cinema-border)] bg-[var(--cinema-surface)] px-4 py-2.5 text-sm text-[var(--cinema-paper)] hover:border-[var(--cinema-yellow)] hover:text-[var(--cinema-yellow)]"
+          className="press-btn bg-[var(--paper-card)] px-4 py-2.5 text-xs text-[var(--ink)] hover:bg-[var(--yellow)]"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Bobine #{String(prev.n).padStart(2, "0")}
+          Pièce #{String(prev.n).padStart(2, "0")}
         </Link>
         <Link
           href={`/repliques/${next.slug}`}
-          className="inline-flex items-center gap-2 rounded border border-[var(--cinema-border)] bg-[var(--cinema-surface)] px-4 py-2.5 text-sm text-[var(--cinema-paper)] hover:border-[var(--cinema-yellow)] hover:text-[var(--cinema-yellow)]"
+          className="press-btn bg-[var(--paper-card)] px-4 py-2.5 text-xs text-[var(--ink)] hover:bg-[var(--yellow)]"
         >
-          Bobine #{String(next.n).padStart(2, "0")}
+          Pièce #{String(next.n).padStart(2, "0")}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </nav>

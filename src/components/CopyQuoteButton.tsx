@@ -11,32 +11,31 @@ interface CopyQuoteButtonProps {
 export function CopyQuoteButton({ text, attribution }: CopyQuoteButtonProps) {
   const [copied, setCopied] = useState(false);
 
-  async function handleCopy() {
-    if (!navigator.clipboard) return;
+  const handleCopy = async () => {
     const payload = attribution ? `« ${text} » — ${attribution}` : `« ${text} »`;
     try {
       await navigator.clipboard.writeText(payload);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
+      setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Clipboard unavailable.
+      setCopied(false);
     }
-  }
+  };
 
   return (
     <button
       type="button"
       onClick={handleCopy}
-      className="inline-flex items-center gap-2 rounded border border-[var(--cinema-border)] bg-[var(--cinema-surface-2)] px-3.5 py-2 text-sm font-medium text-[var(--cinema-paper)] transition-colors hover:border-[var(--cinema-yellow)] hover:text-[var(--cinema-yellow)]"
+      className="press-btn bg-[var(--paper-card)] px-3.5 py-2 text-xs text-[var(--ink)] hover:bg-[var(--yellow)]"
     >
       {copied ? (
         <>
-          <Check className="h-4 w-4 text-[var(--cinema-yellow)]" aria-hidden="true" />
-          Copié&thinsp;!
+          <Check className="h-3.5 w-3.5" aria-hidden="true" />
+          Copié. Classe.
         </>
       ) : (
         <>
-          <Copy className="h-4 w-4" aria-hidden="true" />
+          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
           Copier la réplique
         </>
       )}
