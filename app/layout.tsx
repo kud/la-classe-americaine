@@ -1,23 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Courier_Prime } from "next/font/google";
+import localFont from "next/font/local";
 import { Providers } from "@/components/Providers";
 import { Footer } from "@/components/Footer";
 import { BRAND } from "@/content/brand";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
-const bodoni = Bodoni_Moda({
-  subsets: ["latin", "latin-ext"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
+// Self-hosted (Fontsource 5.3.0, latin, SIL OFL 1.1): the build never depends on Google Fonts.
+const bodoni = localFont({
+  src: [
+    { path: "./fonts/bodoni-moda/bodoni-moda-latin-opsz-normal.woff2", weight: "400 900", style: "normal" },
+    { path: "./fonts/bodoni-moda/bodoni-moda-latin-opsz-italic.woff2", weight: "400 900", style: "italic" },
+  ],
   display: "swap",
+  adjustFontFallback: "Times New Roman",
   variable: "--font-bodoni",
 });
 
-const courier = Courier_Prime({
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
+const courier = localFont({
+  src: [
+    { path: "./fonts/courier-prime/courier-prime-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/courier-prime/courier-prime-latin-400-italic.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/courier-prime/courier-prime-latin-700-normal.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/courier-prime/courier-prime-latin-700-italic.woff2", weight: "700", style: "italic" },
+  ],
   display: "swap",
   variable: "--font-courier",
 });
