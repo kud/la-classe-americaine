@@ -18,7 +18,7 @@ export function WitnessBoard() {
   return (
     <div className="space-y-6">
       {/* En-tête du mur d'enquête avec les vraies coupures photo de Dave, Peter & Steven */}
-      <div className="grid gap-5 border-2 border-[var(--ink)] bg-[var(--paper-kraft)] p-5 shadow-[4px_4px_0_var(--ink)] md:grid-cols-[1fr_auto]">
+      <div className="grid gap-5 border border-[var(--ink)] bg-[var(--paper-kraft)] p-5 md:grid-cols-[1fr_auto]">
         <div>
           <p className="font-typewriter text-xs font-bold uppercase tracking-[0.16em] text-[var(--red)]">
             Dossier n° 93-ABITBOL · Pièces à conviction
@@ -38,10 +38,10 @@ export function WitnessBoard() {
               type="button"
               onClick={() => setSelected("all")}
               aria-pressed={selected === "all"}
-              className={`cursor-pointer border-2 border-[var(--ink)] px-3 py-1.5 font-typewriter text-xs font-bold uppercase transition-colors ${
+              className={`cursor-pointer border border-[var(--ink)] px-3 py-1.5 font-typewriter text-xs font-bold uppercase transition-colors ${
                 selected === "all"
-                  ? "bg-[var(--ink)] text-[var(--yellow)]"
-                  : "bg-[var(--paper-card)] text-[var(--ink)] hover:bg-[var(--yellow)]"
+                  ? "bg-[var(--ink)] text-white"
+                  : "bg-[var(--paper-card)] text-[var(--ink)] hover:bg-[var(--yellow)] hover:text-white"
               }`}
             >
               Tous ({QUOTES.length})
@@ -57,10 +57,10 @@ export function WitnessBoard() {
                   type="button"
                   onClick={() => setSelected(w.id)}
                   aria-pressed={isSelected}
-                  className={`cursor-pointer border-2 border-[var(--ink)] px-3 py-1.5 font-typewriter text-xs font-bold uppercase transition-colors ${
+                  className={`cursor-pointer border border-[var(--ink)] px-3 py-1.5 font-typewriter text-xs font-bold uppercase transition-colors ${
                     isSelected
-                      ? "bg-[var(--ink)] text-[var(--yellow)]"
-                      : "bg-[var(--paper-card)] text-[var(--ink)] hover:bg-[var(--yellow)]"
+                      ? "bg-[var(--ink)] text-white"
+                      : "bg-[var(--paper-card)] text-[var(--ink)] hover:bg-[var(--yellow)] hover:text-white"
                   }`}
                 >
                   {w.name}
@@ -73,7 +73,7 @@ export function WitnessBoard() {
 
         {/* Coupures photo authentiques des enquêteurs */}
         <div className="hidden items-center gap-3 md:flex">
-          <div className="relative -rotate-2 border-2 border-[var(--ink)] bg-[var(--ink)] p-1 shadow-[3px_3px_0_var(--ink)]">
+          <div className="relative -rotate-2 border border-[var(--ink)] bg-[var(--ink)] p-1">
             <Image
               src="/deco_1.jpg"
               alt="Dave (Paul Newman) au téléphone et Hugues"
@@ -82,11 +82,11 @@ export function WitnessBoard() {
               unoptimized
               className="h-32 w-24 object-cover grayscale-[20%]"
             />
-            <span className="mt-1 block bg-[var(--paper-card)] px-1 text-center font-typewriter text-[9px] font-bold uppercase text-[var(--ink)]">
+            <span className="mt-1 block bg-white px-1 text-center font-typewriter text-[9px] font-bold uppercase text-[var(--ink)]">
               Dave au tél.
             </span>
           </div>
-          <div className="relative rotate-2 border-2 border-[var(--ink)] bg-[var(--ink)] p-1 shadow-[3px_3px_0_var(--ink)]">
+          <div className="relative rotate-2 border border-[var(--ink)] bg-[var(--ink)] p-1">
             <Image
               src="/deco_2.jpg"
               alt="Peter (Dustin Hoffman) et Steven (Robert Redford)"
@@ -95,7 +95,7 @@ export function WitnessBoard() {
               unoptimized
               className="h-32 w-24 object-cover grayscale-[20%]"
             />
-            <span className="mt-1 block bg-[var(--paper-card)] px-1 text-center font-typewriter text-[9px] font-bold uppercase text-[var(--ink)]">
+            <span className="mt-1 block bg-white px-1 text-center font-typewriter text-[9px] font-bold uppercase text-[var(--ink)]">
               Peter &amp; Steven
             </span>
           </div>
@@ -104,18 +104,18 @@ export function WitnessBoard() {
 
       {/* Fiche du témoin sélectionné */}
       {activeWitness && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-[var(--ink)] bg-[var(--yellow)] px-5 py-3.5 shadow-[3px_3px_0_var(--ink)]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border border-[var(--ink)] bg-[var(--yellow)] px-5 py-3.5 text-white">
           <div>
-            <p className="font-poster text-xl uppercase text-[var(--ink)]">
+            <p className="font-poster text-xl uppercase text-white">
               {activeWitness.name}
               {activeWitness.actor ? ` — ${activeWitness.actor}` : ""}
             </p>
-            <p className="text-sm text-[var(--ink)]">
+            <p className="text-sm text-white/90">
               {activeWitness.note}
               {activeWitness.voice ? ` · Voix VF : ${activeWitness.voice}.` : ""}
             </p>
           </div>
-          <span className="rubber-stamp bg-[var(--paper-card)] text-xs">
+          <span className="rubber-stamp bg-white text-xs">
             Témoin n° {WITNESSES.findIndex((w) => w.id === activeWitness.id) + 1}
           </span>
         </div>

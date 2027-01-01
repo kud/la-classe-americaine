@@ -74,7 +74,7 @@ export function DoorbellGag() {
         <button
           type="button"
           onClick={handleRing}
-          className={`press-btn bg-[var(--yellow)] px-3.5 py-2 text-xs text-[var(--ink)] hover:bg-[var(--yellow-hover)] ${
+          className={`press-btn bg-[var(--yellow)] px-3.5 py-2 text-xs text-white hover:bg-[var(--yellow-hover)] ${
             ringing ? "animate-wobble" : ""
           }`}
         >

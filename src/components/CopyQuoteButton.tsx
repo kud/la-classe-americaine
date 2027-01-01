@@ -26,7 +26,7 @@ export function CopyQuoteButton({ text, attribution }: CopyQuoteButtonProps) {
     <button
       type="button"
       onClick={handleCopy}
-      className="press-btn bg-[var(--paper-card)] px-3.5 py-2 text-xs text-[var(--ink)] hover:bg-[var(--yellow)]"
+      className="press-btn bg-[var(--paper-card)] px-3.5 py-2 text-xs text-[var(--ink)] hover:bg-[var(--yellow)] hover:text-white"
     >
       {copied ? (
         <>

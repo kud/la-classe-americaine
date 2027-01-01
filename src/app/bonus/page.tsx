@@ -81,13 +81,13 @@ export default function BonusPage() {
       <div className="mt-8 flex flex-wrap gap-3">
         <Link
           href="/film"
-          className="press-btn bg-[var(--yellow)] px-4 py-2.5 text-xs text-[var(--ink)] hover:bg-[var(--yellow-hover)]"
+          className="press-btn bg-[var(--red)] px-4 py-2.5 text-xs text-white hover:bg-[var(--red-dark)]"
         >
           Voir La Classe américaine →
         </Link>
         <Link
           href="/docu"
-          className="press-btn bg-[var(--paper-card)] px-4 py-2.5 text-xs text-[var(--ink)] hover:bg-[var(--yellow)]"
+          className="press-btn bg-[var(--paper-card)] px-4 py-2.5 text-xs text-[var(--ink)] hover:bg-[var(--yellow)] hover:text-white"
         >
           Rencontre avec les réalisateurs
         </Link>

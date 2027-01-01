@@ -39,8 +39,8 @@ export function QuoteMachine() {
   return (
     <div className="press-box relative overflow-hidden">
       {/* En-tête de feuille de doublage 1993 */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[var(--ink)] bg-[var(--ink)] px-4 py-2.5 font-typewriter text-xs uppercase tracking-[0.14em] text-[var(--paper)] sm:px-6">
-        <span className="font-bold text-[var(--yellow)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--ink)] bg-[var(--ink)] px-4 py-2.5 font-typewriter text-xs uppercase tracking-[0.14em] text-white sm:px-6">
+        <span className="font-bold text-[#7fb0ff]">
           Feuille de doublage · Bobine n°&nbsp;
           {String(quote.n).padStart(2, "0")}/19
         </span>
@@ -54,7 +54,7 @@ export function QuoteMachine() {
       {/* Corps script avec marge rouge façon scénario tapé */}
       <div className="relative bg-[var(--paper-card)] px-5 py-8 sm:px-10 sm:py-10">
         <div
-          className="pointer-events-none absolute inset-y-0 left-5 hidden w-[2px] bg-[var(--red)]/25 sm:block"
+          className="pointer-events-none absolute inset-y-0 left-5 hidden w-[2px] bg-[var(--red)]/30 sm:block"
           aria-hidden="true"
         />
 
@@ -70,7 +70,7 @@ export function QuoteMachine() {
             <footer className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-typewriter text-xs text-[var(--ink-soft)]">
               {speaker && (
                 <>
-                  <span className="border border-[var(--ink)] bg-[var(--yellow)] px-2 py-0.5 font-bold uppercase text-[var(--ink)]">
+                  <span className="bg-[var(--yellow)] px-2 py-0.5 font-bold uppercase text-white">
                     {speaker.name}
                   </span>
                   {speaker.actor && <span>Image&nbsp;: {speaker.actor}</span>}
@@ -84,7 +84,7 @@ export function QuoteMachine() {
             <button
               type="button"
               onClick={pickRandom}
-              className="press-btn bg-[var(--yellow)] px-4 py-2 text-xs text-[var(--ink)] hover:bg-[var(--yellow-hover)]"
+              className="press-btn bg-[var(--red)] px-4 py-2 text-xs text-white hover:bg-[var(--red-dark)]"
             >
               <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
               Autre réplique
@@ -95,7 +95,7 @@ export function QuoteMachine() {
                 type="button"
                 onClick={() => step(-1)}
                 aria-label="Réplique précédente"
-                className="press-btn bg-[var(--paper)] px-2.5 py-2 text-xs text-[var(--ink)] hover:bg-[var(--paper-kraft)]"
+                className="press-btn bg-[var(--paper)] px-2.5 py-2 text-xs text-[var(--ink)] hover:bg-[var(--ink)] hover:text-white"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -103,7 +103,7 @@ export function QuoteMachine() {
                 type="button"
                 onClick={() => step(1)}
                 aria-label="Réplique suivante"
-                className="press-btn -ml-[2px] bg-[var(--paper)] px-2.5 py-2 text-xs text-[var(--ink)] hover:bg-[var(--paper-kraft)]"
+                className="press-btn -ml-[1.5px] bg-[var(--paper)] px-2.5 py-2 text-xs text-[var(--ink)] hover:bg-[var(--ink)] hover:text-white"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -122,7 +122,7 @@ export function QuoteMachine() {
         </div>
       </div>
 
-      <div className="border-t-2 border-[var(--ink)] bg-[var(--paper-kraft)] px-4 py-2 font-typewriter text-[11px] text-[var(--ink-soft)] sm:px-6">
+      <div className="border-t border-[var(--paper-rule)] bg-[var(--paper-kraft)] px-4 py-2 font-typewriter text-[11px] text-[var(--ink-soft)] sm:px-6">
         Réplique attestée ({quote.source})
       </div>
     </div>

@@ -55,11 +55,11 @@ export default async function QuoteDetailPage({ params }: QuotePageProps) {
       </Link>
 
       <article className="press-box mt-6 overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[var(--ink)] bg-[var(--ink)] px-5 py-2.5 font-typewriter text-xs uppercase tracking-[0.16em] text-[var(--yellow)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--ink)] bg-[var(--ink)] px-5 py-2.5 font-typewriter text-xs uppercase tracking-[0.16em] text-[#7fb0ff]">
           <span className="font-bold">
             Pièce d&apos;archive n°&nbsp;{String(quote.n).padStart(2, "0")}
           </span>
-          <span className="text-[var(--paper)]">
+          <span className="text-white/80">
             La Classe américaine · 1993
           </span>
         </div>
@@ -72,7 +72,7 @@ export default async function QuoteDetailPage({ params }: QuotePageProps) {
             <footer className="mt-6 space-y-2 text-sm text-[var(--ink)]">
               {speaker && (
                 <p className="font-typewriter text-xs uppercase">
-                  <span className="border border-[var(--ink)] bg-[var(--yellow)] px-2 py-0.5 font-bold">
+                  <span className="bg-[var(--yellow)] px-2 py-0.5 font-bold text-white">
                     {speaker.name}
                   </span>
                   {speaker.actor ? ` · Image : ${speaker.actor}` : ""}
@@ -90,7 +90,7 @@ export default async function QuoteDetailPage({ params }: QuotePageProps) {
           </div>
         </div>
 
-        <div className="border-t-2 border-[var(--ink)] bg-[var(--paper-kraft)] px-5 py-3 font-typewriter text-[11px] text-[var(--ink-soft)]">
+        <div className="border-t border-[var(--paper-rule)] bg-[var(--paper-kraft)] px-5 py-3 font-typewriter text-[11px] text-[var(--ink-soft)]">
           Source attestée&nbsp;: {quote.source}
         </div>
       </article>
@@ -101,14 +101,14 @@ export default async function QuoteDetailPage({ params }: QuotePageProps) {
       >
         <Link
           href={`/repliques/${prev.slug}`}
-          className="press-btn bg-[var(--paper-card)] px-4 py-2.5 text-xs text-[var(--ink)] hover:bg-[var(--yellow)]"
+          className="press-btn bg-[var(--paper-card)] px-4 py-2.5 text-xs text-[var(--ink)] hover:bg-[var(--yellow)] hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Pièce #{String(prev.n).padStart(2, "0")}
         </Link>
         <Link
           href={`/repliques/${next.slug}`}
-          className="press-btn bg-[var(--paper-card)] px-4 py-2.5 text-xs text-[var(--ink)] hover:bg-[var(--yellow)]"
+          className="press-btn bg-[var(--paper-card)] px-4 py-2.5 text-xs text-[var(--ink)] hover:bg-[var(--yellow)] hover:text-white"
         >
           Pièce #{String(next.n).padStart(2, "0")}
           <ArrowRight className="h-4 w-4" aria-hidden="true" />

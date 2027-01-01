@@ -121,9 +121,9 @@ export function ClassDetector() {
         {QUESTIONS.map((q) => (
           <fieldset
             key={q.id}
-            className="border-2 border-[var(--ink)] bg-[var(--paper)] p-4"
+            className="border border-[var(--ink)] bg-[var(--paper)] p-4"
           >
-            <legend className="bg-[var(--yellow)] px-2 py-0.5 font-typewriter text-xs font-bold uppercase text-[var(--ink)] border border-[var(--ink)]">
+            <legend className="bg-[var(--yellow)] px-2 py-0.5 font-typewriter text-xs font-bold uppercase text-white">
               Question {q.id.replace("q", "")}
             </legend>
             <p className="mt-2 font-editorial text-base font-bold leading-snug text-[var(--ink)]">
@@ -140,10 +140,10 @@ export function ClassDetector() {
                     onClick={() =>
                       setAnswers((prev) => ({ ...prev, [q.id]: opt.tag }))
                     }
-                    className={`w-full cursor-pointer border-2 px-3 py-2 text-left font-typewriter text-xs leading-snug transition-colors ${
+                    className={`w-full cursor-pointer border px-3 py-2 text-left font-typewriter text-xs leading-snug transition-colors ${
                       selected
-                        ? "border-[var(--ink)] bg-[var(--ink)] font-bold text-[var(--yellow)]"
-                        : "border-[var(--ink)] bg-[var(--paper-card)] text-[var(--ink)] hover:bg-[var(--yellow)]"
+                        ? "border-[var(--ink)] bg-[var(--ink)] font-bold text-white"
+                        : "border-[var(--ink)] bg-[var(--paper-card)] text-[var(--ink)] hover:bg-[var(--yellow)] hover:text-white"
                     }`}
                   >
                     <span className="mr-1.5 inline-block">
@@ -159,25 +159,23 @@ export function ClassDetector() {
       </div>
 
       {verdict && (
-        <div className="mt-6 flex flex-col items-start justify-between gap-4 border-2 border-[var(--ink)] bg-[var(--yellow)] p-5 shadow-[4px_4px_0_var(--ink)] sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 border-2 border-[var(--ink)] bg-[var(--ink)] p-5 text-white sm:flex-row sm:items-center">
           <div className="space-y-2">
             <span
               key={verdict.stamp}
-              className="rubber-stamp animate-stamp bg-[var(--paper-card)] text-xl sm:text-2xl"
+              className="rubber-stamp animate-stamp bg-white text-xl sm:text-2xl"
             >
               {verdict.stamp}
             </span>
-            <h3 className="font-poster text-2xl uppercase text-[var(--ink)]">
+            <h3 className="font-poster text-2xl uppercase text-white">
               {verdict.title}
             </h3>
-            <p className="max-w-2xl text-sm font-medium text-[var(--ink)]">
-              {verdict.note}
-            </p>
+            <p className="max-w-2xl text-sm text-white/85">{verdict.note}</p>
           </div>
           <button
             type="button"
             onClick={() => setAnswers({})}
-            className="press-btn shrink-0 bg-[var(--paper-card)] px-4 py-2.5 text-xs text-[var(--ink)] hover:bg-[var(--paper)]"
+            className="press-btn shrink-0 bg-white px-4 py-2.5 text-xs text-[var(--ink)] hover:bg-[var(--red)] hover:text-white"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Recommencer

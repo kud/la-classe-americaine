@@ -40,19 +40,22 @@ export function SiteHeader() {
     CYCLIMSE_REPLIES[(Math.max(1, cyclimseClicks) - 1) % CYCLIMSE_REPLIES.length];
 
   return (
-    <header className="relative z-30 border-b-2 border-[var(--ink)] bg-[var(--paper)]">
+    <header className="relative z-30 border-b-2 border-[var(--ink)] bg-[var(--paper-card)]">
+      <div className="canal-bars" aria-hidden="true" />
       {/* Carton d'ouverture Canal+ 1993 */}
-      <div className="bg-[var(--ink)] text-[var(--paper)]">
+      <div className="bg-[var(--ink)] text-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
           <p className="font-typewriter text-[11px] uppercase tracking-[0.12em] sm:text-xs">
-            <strong className="text-[var(--yellow)]">Attention&nbsp;!</strong>{" "}
-            Ce flim n&apos;est pas un flim sur le cyclimse. Merci de votre
-            compréhension.
+            <span className="mr-1.5 inline-block bg-[var(--red)] px-1.5 py-0.5 font-bold text-white">
+              ● REC
+            </span>
+            <strong className="text-[#ff7b7b]">ATTENTION&nbsp;!</strong> Ce flim
+            n&apos;est pas un flim sur le cyclimse. Merci de votre compréhension.
           </p>
           <button
             type="button"
             onClick={handleCyclimse}
-            className="cursor-pointer border border-[var(--yellow)] bg-transparent px-2.5 py-0.5 font-typewriter text-[11px] font-bold uppercase tracking-wider text-[var(--yellow)] transition-colors hover:bg-[var(--yellow)] hover:text-[var(--ink)]"
+            className="cursor-pointer border border-white/60 bg-transparent px-2.5 py-0.5 font-typewriter text-[11px] font-bold uppercase tracking-wider text-white transition-colors hover:border-[var(--red)] hover:bg-[var(--red)]"
           >
             C&apos;est sur le cyclimse&nbsp;?
           </button>
@@ -61,12 +64,12 @@ export function SiteHeader() {
 
       {/* Réponse tamponnée pince-sans-rire */}
       {showStamp && (
-        <div className="border-b-2 border-[var(--ink)] bg-[var(--yellow)]">
+        <div className="border-b-2 border-[var(--ink)] bg-[var(--paper-kraft)]">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
             <div className="flex flex-wrap items-center gap-3">
               <span
                 key={cyclimseClicks}
-                className="rubber-stamp animate-stamp bg-[var(--paper-card)] text-lg"
+                className="rubber-stamp animate-stamp bg-white text-lg"
               >
                 NON&nbsp;!
               </span>
@@ -77,7 +80,7 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => setShowStamp(false)}
-              className="cursor-pointer border-2 border-[var(--ink)] bg-[var(--paper-card)] px-2.5 py-1 font-typewriter text-xs font-bold uppercase text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--paper)]"
+              className="cursor-pointer border border-[var(--ink)] bg-white px-2.5 py-1 font-typewriter text-xs font-bold uppercase text-[var(--ink)] hover:bg-[var(--ink)] hover:text-white"
             >
               Compris ✕
             </button>
@@ -85,14 +88,14 @@ export function SiteHeader() {
         </div>
       )}
 
-      {/* Manchette de journal */}
+      {/* Manchette magazine cinéma 1993 */}
       <div className="mx-auto max-w-6xl px-4 pt-4 pb-3 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--ink)] pb-2 font-typewriter text-[11px] uppercase tracking-[0.12em] text-[var(--ink-soft)]">
-          <span>N° 1993 · Édition spéciale</span>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--paper-rule)] pb-2 font-typewriter text-[11px] uppercase tracking-[0.12em] text-[var(--ink-soft)]">
+          <span>N° 1993 · Hors-série Cinéma</span>
           <span className="font-bold text-[var(--ink)]">
-            Jeudi 31 décembre 1993 · Canal+ 20 h 35
+            Canal+ en clair · 31 décembre 1993 · 20 h 35
           </span>
-          <span className="hidden sm:inline">Prix&nbsp;: 1 flim (VF)</span>
+          <span className="hidden sm:inline">Format : 1 flim (70 min)</span>
         </div>
 
         <div className="flex flex-col items-center justify-between gap-3 py-3 text-center md:flex-row md:text-left">
@@ -117,7 +120,7 @@ export function SiteHeader() {
                 Un flim de Hazanavicius &amp; Mézerette
               </button>
               {flimRefused && (
-                <span className="bg-[var(--red)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--paper)]">
+                <span className="bg-[var(--red)] px-1.5 py-0.5 text-[10px] font-bold text-white">
                   Non, on dit bien FLIM.
                 </span>
               )}
@@ -125,8 +128,8 @@ export function SiteHeader() {
           </div>
 
           <div className="hidden items-center gap-3 md:flex">
-            <div className="border-2 border-[var(--ink)] bg-[var(--paper-card)] px-3 py-1.5 text-right font-typewriter text-[11px] leading-tight">
-              <div className="font-bold uppercase text-[var(--red)]">
+            <div className="border border-[var(--ink)] bg-[var(--paper)] px-3 py-1.5 text-right font-typewriter text-[11px] leading-tight">
+              <div className="font-bold uppercase text-[var(--yellow)]">
                 Météo Pom Pom Galli
               </div>
               <div className="text-[var(--ink-soft)]">
@@ -138,7 +141,7 @@ export function SiteHeader() {
 
         <div className="double-rule" />
 
-        {/* Rubriques du journal */}
+        {/* Rubriques du magazine */}
         <nav
           aria-label="Rubriques du journal"
           className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5 md:justify-between"
@@ -153,10 +156,10 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`border-2 px-3 py-1.5 font-typewriter text-xs font-bold uppercase tracking-wider transition-colors ${
+                  className={`border px-3 py-1.5 font-typewriter text-xs font-bold uppercase tracking-wider transition-colors ${
                     active
-                      ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--yellow)]"
-                      : "border-transparent bg-transparent text-[var(--ink)] hover:border-[var(--ink)] hover:bg-[var(--yellow)]"
+                      ? "border-[var(--ink)] bg-[var(--ink)] text-white"
+                      : "border-transparent bg-transparent text-[var(--ink)] hover:border-[var(--ink)] hover:bg-[var(--paper)]"
                   }`}
                 >
                   {item.label}
@@ -167,7 +170,7 @@ export function SiteHeader() {
 
           <Link
             href="/#test-classe"
-            className="hidden border-2 border-[var(--ink)] bg-[var(--yellow)] px-3 py-1.5 font-typewriter text-xs font-bold uppercase tracking-wider text-[var(--ink)] shadow-[2px_2px_0_var(--ink)] transition-transform hover:-translate-y-0.5 lg:inline-flex"
+            className="hidden border border-[var(--red)] bg-[var(--red)] px-3 py-1.5 font-typewriter text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[var(--red-dark)] lg:inline-flex"
           >
             ★ Contrôle de classe
           </Link>

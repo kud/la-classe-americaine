@@ -40,8 +40,8 @@ export default function DownloadPage() {
               décembre 1993.
             </p>
           </div>
-          <span className="border-2 border-[var(--ink)] bg-[var(--yellow)] p-2.5">
-            <Download className="h-6 w-6 text-[var(--ink)]" aria-hidden="true" />
+          <span className="border border-[var(--ink)] bg-[var(--yellow)] p-2.5">
+            <Download className="h-6 w-6 text-white" aria-hidden="true" />
           </span>
         </div>
 
@@ -50,7 +50,7 @@ export default function DownloadPage() {
             href={ARCHIVE_DETAILS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="press-btn bg-[var(--yellow)] px-5 py-3 text-xs text-[var(--ink)] hover:bg-[var(--yellow-hover)]"
+            className="press-btn bg-[var(--red)] px-5 py-3 text-xs text-white hover:bg-[var(--red-dark)]"
           >
             Accéder à la copie sur Archive.org
             <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -58,7 +58,7 @@ export default function DownloadPage() {
 
           <Link
             href="/film"
-            className="press-btn bg-[var(--paper)] px-4 py-3 text-xs text-[var(--ink)] hover:bg-[var(--yellow)]"
+            className="press-btn bg-[var(--paper-card)] px-4 py-3 text-xs text-[var(--ink)] hover:bg-[var(--yellow)] hover:text-white"
           >
             <Play className="h-4 w-4" aria-hidden="true" />
             Ou regarder directement ici

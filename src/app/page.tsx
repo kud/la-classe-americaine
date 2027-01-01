@@ -10,11 +10,14 @@ const TICKETS = [
   {
     num: "N° 001",
     href: "/film",
-    kicker: "Séance intégrale · 70 min",
+    kicker: "Séance intégrale",
     title: "Voir le flim",
     desc: "La version complète de 1993 sur Internet Archive. Zéro cyclimse garanti.",
     stub: "70 MIN · VF",
-    tone: "bg-[var(--yellow)]",
+    tone: "bg-[var(--ink)] text-white",
+    muted: "text-white/75",
+    heading: "text-white group-hover:text-[#7fb0ff]",
+    border: "border-white/40",
   },
   {
     num: "N° 002",
@@ -23,7 +26,10 @@ const TICKETS = [
     title: "Le documentaire",
     desc: "Hazanavicius et Mézerette racontent comment ils ont monté 50 films Warner.",
     stub: "COULISSES",
-    tone: "bg-[var(--paper-card)]",
+    tone: "bg-[var(--paper-card)] text-[var(--ink)]",
+    muted: "text-[var(--ink-soft)]",
+    heading: "text-[var(--ink)] group-hover:text-[var(--red)]",
+    border: "border-[var(--ink)]",
   },
   {
     num: "N° 003",
@@ -32,7 +38,10 @@ const TICKETS = [
     title: "Derrick vs Superman",
     desc: "Le premier détournement du duo pour Canal+, avant La Classe américaine.",
     stub: "16 MIN",
-    tone: "bg-[var(--paper-card)]",
+    tone: "bg-[var(--paper-card)] text-[var(--ink)]",
+    muted: "text-[var(--ink-soft)]",
+    heading: "text-[var(--ink)] group-hover:text-[var(--red)]",
+    border: "border-[var(--ink)]",
   },
   {
     num: "N° 004",
@@ -41,20 +50,23 @@ const TICKETS = [
     title: "Garder la copie",
     desc: "Jamais sorti en DVD officiel — la copie d'archive reste à portée de clic.",
     stub: "ARCHIVE",
-    tone: "bg-[var(--paper-kraft)]",
+    tone: "bg-[var(--yellow)] text-white",
+    muted: "text-white/80",
+    heading: "text-white group-hover:underline",
+    border: "border-white/40",
   },
 ];
 
 export default function HomePage() {
   return (
     <div className="mx-auto max-w-6xl space-y-14 px-4 py-8 sm:px-6 sm:py-10">
-      {/* LA UNE DU JOURNAL ------------------------------------------------- */}
+      {/* LA UNE DU MAGAZINE ------------------------------------------------ */}
       <section aria-labelledby="une-titre" className="grid gap-8 lg:grid-cols-[1.35fr_0.65fr]">
         {/* Colonne principale : grande manchette + photo de Une */}
         <div className="flex flex-col justify-between gap-6">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="bg-[var(--red)] px-2.5 py-0.5 font-typewriter text-xs font-bold uppercase tracking-[0.14em] text-[var(--paper)]">
+              <span className="bg-[var(--red)] px-2.5 py-0.5 font-typewriter text-xs font-bold uppercase tracking-[0.14em] text-white">
                 Dernière heure
               </span>
               <span className="font-typewriter text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink-soft)]">
@@ -77,25 +89,26 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Photo de Une façon presse + carte Pom Pom Galli */}
+          {/* Photo de Une façon magazine cinéma */}
           <figure className="press-box relative overflow-hidden p-2.5">
-            <div className="relative aspect-[16/10] w-full overflow-hidden border-2 border-[var(--ink)] bg-[var(--ink)]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--ink)]">
               <Image
                 src="/george_big.jpg"
                 alt="George Abitbol (John Wayne) — l'homme le plus classe du monde"
                 fill
                 priority
                 unoptimized
+                decoding="sync"
                 sizes="(max-width: 1024px) 100vw, 65vw"
                 className="object-cover object-[50%_18%]"
               />
-              {/* Tampon rouge incliné sur la photo de presse */}
+              {/* Tampon rouge incliné sur la photo */}
               <div className="pointer-events-none absolute right-3 bottom-3 sm:right-5 sm:bottom-5">
-                <span className="rubber-stamp bg-[var(--paper-card)]/95 text-sm sm:text-lg">
+                <span className="rubber-stamp bg-white/95 text-sm sm:text-lg">
                   Homme le plus classe
                 </span>
               </div>
-              <div className="absolute top-3 left-3 border-2 border-[var(--ink)] bg-[var(--yellow)] px-2.5 py-1 font-typewriter text-[11px] font-bold uppercase text-[var(--ink)]">
+              <div className="absolute top-3 left-3 bg-[var(--yellow)] px-2.5 py-1 font-typewriter text-[11px] font-bold uppercase text-white">
                 Fig. 1 · George Abitbol
               </div>
             </div>
@@ -114,14 +127,14 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/film"
-              className="press-btn bg-[var(--yellow)] px-6 py-3.5 text-sm text-[var(--ink)] hover:bg-[var(--yellow-hover)]"
+              className="press-btn bg-[var(--red)] px-6 py-3.5 text-sm text-white hover:bg-[var(--red-dark)]"
             >
               <Play className="h-4 w-4 fill-current" aria-hidden="true" />
               Voir le flim en entier (70 min)
             </Link>
             <a
               href="#test-classe"
-              className="press-btn bg-[var(--paper-card)] px-5 py-3.5 text-sm text-[var(--ink)] hover:bg-[var(--yellow)]"
+              className="press-btn bg-[var(--yellow)] px-5 py-3.5 text-sm text-white hover:bg-[var(--yellow-hover)]"
             >
               <Sparkles className="h-4 w-4" aria-hidden="true" />
               Tester ma classe
@@ -174,12 +187,12 @@ export default function HomePage() {
             sizes="100vw"
             className="object-cover object-left opacity-90"
           />
-          <div className="absolute inset-0 flex items-center justify-end bg-gradient-to-r from-transparent via-[var(--ink)]/35 to-[var(--ink)]/90 px-5 sm:px-8">
+          <div className="absolute inset-0 flex items-center justify-end bg-gradient-to-r from-transparent via-[var(--ink)]/35 to-[var(--ink)]/95 px-5 sm:px-8">
             <div className="max-w-md text-right">
-              <p className="font-typewriter text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--yellow)]">
+              <p className="font-typewriter text-[11px] font-bold uppercase tracking-[0.18em] text-[#7fb0ff]">
                 Expédition cartographique · 1993
               </p>
-              <p className="mt-1 font-editorial text-sm italic text-[var(--paper)] sm:text-base">
+              <p className="mt-1 font-editorial text-sm italic text-white sm:text-base">
                 50 films Warner Bros. découpés au scalpel et redoublés par les
                 vraies voix françaises d&apos;Hollywood.
               </p>
@@ -212,21 +225,27 @@ export default function HomePage() {
             <Link
               key={t.href}
               href={t.href}
-              className={`cinema-ticket group flex flex-col justify-between ${t.tone} text-[var(--ink)]`}
+              className={`cinema-ticket group flex flex-col justify-between ${t.tone}`}
             >
               <div className="p-4">
-                <div className="flex items-center justify-between gap-2 font-typewriter text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--ink-soft)]">
-                  <span>{t.num}</span>
-                  <span>{t.kicker}</span>
+                <div
+                  className={`flex items-center justify-between gap-2 font-typewriter text-[10px] font-bold uppercase tracking-[0.14em] ${t.muted}`}
+                >
+                  <span className="shrink-0 whitespace-nowrap">{t.num}</span>
+                  <span className="text-right">{t.kicker}</span>
                 </div>
-                <h3 className="mt-2 font-poster text-2xl uppercase leading-tight text-[var(--ink)] group-hover:text-[var(--red)]">
+                <h3
+                  className={`mt-2 font-poster text-2xl uppercase leading-tight ${t.heading}`}
+                >
                   {t.title}
                 </h3>
-                <p className="mt-2 text-sm leading-snug text-[var(--ink-soft)]">
+                <p className={`mt-2 text-sm leading-snug ${t.muted}`}>
                   {t.desc}
                 </p>
               </div>
-              <div className="flex items-center justify-between border-t-2 border-dashed border-[var(--ink)] px-4 py-2.5 font-typewriter text-xs font-bold uppercase">
+              <div
+                className={`flex items-center justify-between border-t border-dashed ${t.border} px-4 py-2.5 font-typewriter text-xs font-bold uppercase`}
+              >
                 <span>{t.stub}</span>
                 <span className="transition-transform group-hover:translate-x-1">
                   Ouvrir →

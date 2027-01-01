@@ -55,14 +55,14 @@ export default function AboutPage() {
               href={WIKIPEDIA_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="press-btn bg-[var(--yellow)] px-4 py-2.5 text-xs text-[var(--ink)] hover:bg-[var(--yellow-hover)]"
+              className="press-btn bg-[var(--yellow)] px-4 py-2.5 text-xs text-white hover:bg-[var(--yellow-hover)]"
             >
               Lire l&apos;article Wikipédia (fr)
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
             </a>
             <Link
               href="/film"
-              className="press-btn bg-[var(--paper-card)] px-4 py-2.5 text-xs text-[var(--ink)] hover:bg-[var(--yellow)]"
+              className="press-btn bg-[var(--paper-card)] px-4 py-2.5 text-xs text-[var(--ink)] hover:bg-[var(--yellow)] hover:text-white"
             >
               Voir le flim →
             </Link>
@@ -121,7 +121,7 @@ export default function AboutPage() {
             {ON_SCREEN_ACTORS.map((actor) => (
               <li
                 key={actor}
-                className="border-2 border-[var(--ink)] bg-[var(--paper-card)] px-3 py-1.5 font-typewriter text-xs font-bold uppercase text-[var(--ink)] shadow-[2px_2px_0_var(--ink)]"
+                className="border border-[var(--ink)] bg-[var(--paper-card)] px-3 py-1.5 font-typewriter text-xs font-bold uppercase text-[var(--ink)]"
               >
                 {actor}
               </li>

@@ -1,17 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f3ecda;
-  --paper-card: #fbf7ec;
-  --paper-kraft: #e5d9bc;
-  --paper-rule: #c8bca0;
-  --ink: #161c22;
-  --ink-soft: #4c463c;
-  --yellow: #f2d63b;
-  --yellow-hover: #ffe552;
-  --red: #c2281c;
-  --red-dark: #941c13;
-  --teal: #1d4e56;
+  /* Palette Magazine Cinéma / Canal+ 1993 (0 % beansontoast, 0 % SaaS) */
+  --paper: #f6f6f3;
+  --paper-card: #ffffff;
+  --paper-kraft: #e9eaee;
+  --paper-rule: #d0d3dc;
+  --ink: #0f1115;
+  --ink-soft: #4e5460;
+  --yellow: #1644c0; /* Bleu Canal / TV 90s (remplace le jaune beurre) */
+  --yellow-hover: #103396;
+  --yellow-ink: #ffffff;
+  --red: #d92323; /* Rouge REC / Édition Spéciale */
+  --red-dark: #a61717;
+  --cyan: #00a6a6; /* Touche VHS / Télétexte 1993 */
 }
 
 @layer base {
@@ -27,32 +29,29 @@
 
   body {
     background-color: var(--paper);
-    background-image:
-      radial-gradient(rgba(22, 28, 34, 0.055) 0.75px, transparent 0.75px);
-    background-size: 14px 14px;
     color: var(--ink);
-    font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+    font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
   }
 
   ::selection {
-    background: var(--yellow);
-    color: var(--ink);
+    background: var(--red);
+    color: #ffffff;
   }
 }
 
 .font-poster {
   font-family: var(--font-anton), Impact, "Arial Narrow", sans-serif;
-  letter-spacing: 0.015em;
+  letter-spacing: 0.02em;
 }
 
 .font-editorial {
-  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 }
 
 .font-typewriter {
-  font-family: var(--font-courier), "Courier New", ui-monospace, monospace;
+  font-family: "Courier New", Courier, ui-monospace, monospace;
 }
 
 /* Skip link */
@@ -61,9 +60,8 @@
   left: -9999px;
   top: 0;
   z-index: 60;
-  background: var(--yellow);
-  color: var(--ink);
-  border: 2px solid var(--ink);
+  background: var(--red);
+  color: #ffffff;
   padding: 0.5rem 1rem;
   font-weight: 700;
 }
@@ -72,24 +70,16 @@
   top: 0.75rem;
 }
 
-/* Printed press boxes & tactile buttons */
+/* Magazine / Presse Cinéma 1993 : filets nets, ZÉRO ombre dure décalée */
 .press-box {
   background: var(--paper-card);
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.press-box-yellow {
-  background: var(--yellow);
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
+  border: 1px solid var(--ink);
 }
 
 .press-box-ink {
   background: var(--ink);
-  color: var(--paper);
-  border: 2px solid var(--ink);
-  box-shadow: 5px 5px 0 var(--yellow);
+  color: #ffffff;
+  border: 1px solid var(--ink);
 }
 
 .press-btn {
@@ -97,102 +87,107 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border: 2px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
-  font-family: var(--font-typewriter), monospace;
+  border: 1.5px solid var(--ink);
+  font-family: "Courier New", Courier, ui-monospace, monospace;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   transition:
-    transform 120ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 120ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    background-color 120ms ease;
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease,
+    transform 120ms ease;
   cursor: pointer;
 }
 
 .press-btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 var(--ink);
+  transform: translateY(-1px);
 }
 
 .press-btn:active {
-  transform: translate(3px, 3px);
-  box-shadow: 0 0 0 var(--ink);
+  transform: translateY(0);
 }
 
-/* Double-ruled newspaper divider */
+/* Filet magazine double */
 .double-rule {
-  border-top: 3px solid var(--ink);
+  border-top: 4px solid var(--ink);
   border-bottom: 1px solid var(--ink);
-  height: 7px;
+  height: 8px;
 }
 
-/* Vintage rubber stamp */
+/* Tampon rouge cinéma / censure */
 .rubber-stamp {
   display: inline-block;
   border: 3px solid var(--red);
   color: var(--red);
-  padding: 0.2rem 0.6rem;
+  padding: 0.22rem 0.65rem;
   font-family: var(--font-anton), Impact, sans-serif;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   line-height: 1;
-  box-shadow: inset 0 0 0 1px var(--red);
   transform: rotate(-5deg);
   user-select: none;
 }
 
-/* Masking tape strip on top of pinned photos / posters */
+/* Ruban adhésif discret gris-bleu argentique */
 .tape-strip {
   position: absolute;
-  top: -12px;
+  top: -10px;
   left: 50%;
-  width: 96px;
-  height: 24px;
-  transform: translateX(-50%) rotate(-2deg);
-  background: rgba(242, 214, 59, 0.62);
-  border: 1px solid rgba(22, 28, 34, 0.28);
+  width: 88px;
+  height: 20px;
+  transform: translateX(-50%) rotate(-1.5deg);
+  background: rgba(217, 35, 35, 0.85);
   z-index: 10;
   pointer-events: none;
 }
 
-/* Vintage cinema tickets with side notches */
+/* Billets de cinéma éditoriaux (filet net, souche pointillée, zéro ombre brutaliste) */
 .cinema-ticket {
   position: relative;
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
+  border: 1.5px solid var(--ink);
   transition:
-    transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform 150ms ease,
+    border-color 150ms ease;
 }
 
 .cinema-ticket:hover {
-  transform: translate(-2px, -3px) rotate(-0.4deg);
-  box-shadow: 6px 7px 0 var(--ink);
+  transform: translateY(-3px);
+  border-color: var(--red);
 }
 
-/* 35mm film sprocket strip for the projection booth */
+/* Perforations pellicule 35mm */
 .film-sprockets {
   background-image: repeating-linear-gradient(
     90deg,
-    var(--ink) 0px,
-    var(--ink) 12px,
-    var(--paper) 12px,
-    var(--paper) 22px,
-    var(--ink) 22px,
-    var(--ink) 32px
+    #0f1115 0px,
+    #0f1115 12px,
+    #f6f6f3 12px,
+    #f6f6f3 22px,
+    #0f1115 22px,
+    #0f1115 32px
   );
-  height: 12px;
+  height: 11px;
 }
 
-/* Coupon border (scissors cutout) */
+/* Coupon-réponse magazine TV 1993 */
 .coupon-box {
   background: var(--paper-card);
-  border: 2.5px dashed var(--ink);
-  box-shadow: 5px 5px 0 var(--paper-kraft);
+  border: 2px dashed var(--ink);
 }
 
-/* Playful animations */
+/* Bande cryptée façon Canal+ 1993 (accent visuel subtil sur la barre haute) */
+.canal-bars {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #d92323 0 14px,
+    #1644c0 14px 28px,
+    #00a6a6 28px 42px,
+    #0f1115 42px 56px
+  );
+  height: 5px;
+}
+
 @keyframes stamp-slam {
   0% {
     opacity: 0;
